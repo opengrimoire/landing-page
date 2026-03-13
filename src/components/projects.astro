@@ -1,0 +1,76 @@
+---
+import { projects } from "../data/projects";
+---
+
+<section id="projects" class="bg-cream-dark py-24 sm:py-32">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="animate-on-scroll text-center">
+      <h2
+        class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
+      >
+        Projects
+      </h2>
+      <p class="mt-4 text-base text-ink-light sm:text-lg">
+        Free, open-source tools for data, productivity and beyond.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project, i) => (
+          <article
+            class="animate-on-scroll group flex flex-col border border-warm-border bg-cream p-6 transition-all duration-300 hover:border-amber-muted hover:shadow-sm"
+            style={`animation-delay: ${i * 80}ms`}
+          >
+            <div class="flex items-center gap-3">
+              <img
+                src={`/logos/${project.slug}.svg`}
+                alt={`${project.name} logo`}
+                width="32"
+                height="32"
+                class="rounded"
+                loading="lazy"
+              />
+              <h3 class="font-display text-lg font-semibold text-ink">
+                {project.name}
+              </h3>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink-light">
+              {project.description}
+            </p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <span class="border border-warm-border px-2 py-0.5 text-xs text-ink-faint">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-amber transition-colors duration-200 hover:text-amber-light"
+              >
+                View on GitHub
+                <svg
+                  class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="2"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                  />
+                </svg>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

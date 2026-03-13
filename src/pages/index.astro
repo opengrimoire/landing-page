@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+import Base from "../layouts/base.astro";
+import Navbar from "../components/navbar.astro";
+import Hero from "../components/hero.astro";
+import About from "../components/about.astro";
+import Projects from "../components/projects.astro";
+import Footer from "../components/footer.astro";
+
+const title = "OpenGrimoire - Open tools for open data";
+const description =
+  "Building a decentralized ecosystem to accelerate the adoption of open data governance, open-source policy systems and quality-of-life applications.";
+---
+
+<Base title={title} description={description}>
+  <Navbar />
+  <main>
+    <Hero />
+    <About />
+    <Projects />
+  </main>
+  <Footer />
+</Base>
