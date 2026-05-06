@@ -5,19 +5,23 @@ const links = [
 ];
 ---
 
-<header
-  class="fixed top-0 left-0 right-0 z-50 border-b border-warm-border/60 bg-cream/90 backdrop-blur-sm"
->
-  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-    <a href="/" class="flex items-center gap-2.5 group" aria-label="Home">
+<header class="fixed top-0 left-0 right-0 z-50 h-16 bg-cream">
+  <nav class="mx-auto flex h-full max-w-5xl items-center justify-between px-6">
+    <a
+      href="/"
+      class="group flex h-8 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+      aria-label="Home"
+    >
       <img
         src="/logos/opengrimoire.svg"
-        alt="OpenGrimoire logo"
+        alt="Open Grimoire logo"
         width="28"
         height="28"
       />
-      <span class="font-display text-lg font-semibold tracking-wide text-ink">
-        OpenGrimoire
+      <span
+        class="inline-block translate-y-px font-display text-lg font-semibold tracking-wide text-ink"
+      >
+        Open Grimoire
       </span>
     </a>
 
@@ -26,19 +30,19 @@ const links = [
         links.map((link) => (
           <a
             href={link.href}
-            class="font-body text-sm text-ink-light transition-colors duration-200 hover:text-amber"
+            class="inline-flex h-8 translate-y-0.5 items-center font-body text-sm leading-none text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
           >
             {link.label}
           </a>
         ))
       }
-      <div class="flex items-center gap-4 border-l border-warm-border pl-6">
+      <div class="flex items-center gap-4">
         <a
-          href="https://github.com/OpenGrimoire"
+          href="https://github.com/opengrimoire"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="text-ink-faint transition-colors duration-200 hover:text-amber"
+          class="inline-flex h-8 w-8 translate-y-px items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
         >
           <svg
             class="h-[18px] w-[18px]"
@@ -57,7 +61,7 @@ const links = [
           target="_blank"
           rel="noopener noreferrer"
           aria-label="X (Twitter)"
-          class="text-ink-faint transition-colors duration-200 hover:text-amber"
+          class="inline-flex h-8 w-8 translate-y-px items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
         >
           <svg
             class="h-[15px] w-[15px]"
@@ -75,7 +79,8 @@ const links = [
 
     <button
       id="mobile-menu-btn"
-      class="flex items-center md:hidden"
+      class="flex items-center md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+      type="button"
       aria-label="Toggle menu"
       aria-expanded="false"
     >
@@ -96,25 +101,25 @@ const links = [
 
   <div
     id="mobile-menu"
-    class="hidden border-t border-warm-border/60 bg-cream px-6 pb-5 md:hidden"
+    class="hidden bg-cream px-6 pb-5 md:hidden"
   >
     {
       links.map((link) => (
         <a
           href={link.href}
-          class="mobile-menu-link block py-3 text-sm text-ink-light transition-colors hover:text-amber"
+          class="mobile-menu-link block py-3 text-sm text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
         >
           {link.label}
         </a>
       ))
     }
-    <div class="mt-3 flex items-center gap-4 border-t border-warm-border/60 pt-4">
+    <div class="mt-3 flex items-center gap-4 pt-4">
       <a
-        href="https://github.com/OpenGrimoire"
+        href="https://github.com/opengrimoire"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
-        class="text-ink-faint transition-colors hover:text-amber"
+        class="text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
       >
         <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
           <path
@@ -128,7 +133,7 @@ const links = [
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"
-        class="text-ink-faint transition-colors hover:text-amber"
+        class="text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
       >
         <svg class="h-[15px] w-[15px]" fill="currentColor" viewBox="0 0 24 24">
           <path

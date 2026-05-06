@@ -1,10 +1,15 @@
 ---
+interface JsonLdObject {
+  [key: string]: unknown;
+}
+
 interface Props {
   title: string;
   description: string;
+  extraStructuredData?: JsonLdObject[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, extraStructuredData = [] } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
 const structuredData = {
@@ -12,20 +17,21 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      name: "OpenGrimoire",
+      name: "Open Grimoire",
       url: "https://opengrimoire.org",
       sameAs: [
-        "https://github.com/OpenGrimoire",
+        "https://github.com/opengrimoire",
         "https://x.com/OpenGrimoire",
       ],
       description,
     },
     {
       "@type": "WebSite",
-      name: "OpenGrimoire",
+      name: "Open Grimoire",
       url: "https://opengrimoire.org",
       description,
     },
+    ...extraStructuredData,
   ],
 };
 ---
@@ -35,7 +41,7 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/logos/opengrimoire.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
     <title>{title}</title>
@@ -49,7 +55,7 @@ const structuredData = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="OpenGrimoire" />
+    <meta property="og:site_name" content="Open Grimoire" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,11 +63,19 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:creator" content="@OpenGrimoire" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/cormorant-garamond-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/source-serif-4-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <script
@@ -72,19 +86,59 @@ const structuredData = {
   <body>
     <slot />
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15 },
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
       );
-      document.querySelectorAll(".animate-on-scroll").forEach((el) => {
-        observer.observe(el);
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const href = link.getAttribute("href");
+
+          if (!href || href === "#") {
+            return;
+          }
+
+          const target = document.getElementById(
+            decodeURIComponent(href.slice(1)),
+          );
+
+          if (!target) {
+            return;
+          }
+
+          event.preventDefault();
+
+          const focusedContent = target.querySelector("[data-scroll-focus]");
+
+          if (focusedContent instanceof HTMLElement) {
+            const header = document.querySelector("header");
+            const headerHeight =
+              header instanceof HTMLElement ? header.offsetHeight : 0;
+            const focusRect = focusedContent.getBoundingClientRect();
+            const visibleHeight = window.innerHeight - headerHeight;
+            const centeredTop =
+              headerHeight +
+              Math.max((visibleHeight - focusRect.height) / 2, 0);
+            const top =
+              window.scrollY + focusRect.top - centeredTop;
+
+            window.scrollTo({
+              top,
+              behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+            });
+          } else {
+            target.scrollIntoView({
+              behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+              block: "start",
+            });
+          }
+
+          if (!target.hasAttribute("tabindex")) {
+            target.setAttribute("tabindex", "-1");
+          }
+
+          target.focus({ preventScroll: true });
+        });
       });
     </script>
   </body>

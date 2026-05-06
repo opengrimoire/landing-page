@@ -1,4 +1,4 @@
-# OpenGrimoire landing page
+# Open Grimoire landing page
 
 Landing page for [opengrimoire.org](https://opengrimoire.org), built with Astro and Tailwind CSS v4.
 

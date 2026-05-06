@@ -2,28 +2,30 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-warm-border py-10">
+<footer class="py-10">
   <div
     class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 px-6 sm:flex-row sm:gap-4"
   >
     <div class="flex items-center gap-2.5">
       <img
         src="/logos/opengrimoire.svg"
-        alt="OpenGrimoire logo"
+        alt="Open Grimoire logo"
         width="20"
         height="20"
+        loading="lazy"
+        decoding="async"
       />
-      <span class="text-sm text-ink-faint">
-        &copy; {year} OpenGrimoire. MIT License.
+      <span class="inline-block translate-y-px text-sm text-ink-faint">
+        &copy; {year} Open Grimoire
       </span>
     </div>
     <div class="flex items-center gap-5">
       <a
-        href="https://github.com/OpenGrimoire"
+        href="https://github.com/opengrimoire"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
-        class="text-ink-faint transition-colors duration-200 hover:text-amber"
+        class="text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
       >
         <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
           <path
@@ -37,7 +39,7 @@ const year = new Date().getFullYear();
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"
-        class="text-ink-faint transition-colors duration-200 hover:text-amber"
+        class="text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
       >
         <svg class="h-[15px] w-[15px]" fill="currentColor" viewBox="0 0 24 24">
           <path
