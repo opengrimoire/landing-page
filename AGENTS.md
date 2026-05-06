@@ -1,0 +1,170 @@
+# Landing page context
+
+## Project
+
+This is the Open Grimoire landing page at `opengrimoire.org`.
+
+Stack:
+
+- Astro
+- Tailwind CSS v4 through `@tailwindcss/vite`
+- Sitemap integration through `@astrojs/sitemap`
+- Package manager: `pnpm`
+
+Useful commands:
+
+- `pnpm dev`
+- `pnpm build`
+- `pnpm preview`
+
+Always run `pnpm build` after meaningful code or content changes.
+
+## Brand
+
+Use `Open Grimoire` as the company display name.
+
+Keep these exact external identities:
+
+- Domain: `https://opengrimoire.org`
+- GitHub organization URL: `https://github.com/opengrimoire`
+- X profile URL: `https://x.com/OpenGrimoire`
+- Twitter creator metadata: `@OpenGrimoire`
+
+Footer copyright should use the current build year:
+
+```text
+© <year> Open Grimoire
+```
+
+Do not add a period after the footer copyright notice.
+
+## Visual direction
+
+The site should feel quiet, editorial, and restrained. Avoid making it feel like a marketing SaaS landing page.
+
+Current palette:
+
+- White: `#FFFFFF`
+- Primary text and dark background: `#2D2725`
+- Secondary text and dark supporting color: `#483927`
+- Gold accent: `#DBA32F`
+- Quiet structural border exception: `#E6E2DF`
+
+Use gold as an accent, not as body text on white. `#DBA32F` does not pass contrast for normal or large text on white.
+
+The quiet border color is allowed only for subtle structural lines, such as the navbar bottom border.
+
+## Typography and fonts
+
+Fonts are self-hosted in `public/fonts`.
+
+Do not reintroduce Google Fonts runtime loading in the HTML. The goal is to reduce visible font swapping.
+
+Current font setup:
+
+- Display: `Cormorant Garamond`
+- Body: `Source Serif 4`
+
+The layout preloads the Latin font files in `src/layouts/base.astro`.
+
+## Header and navigation
+
+The navbar is fixed and has a stable `h-16` height.
+
+Section links should keep real hash `href` values as no JavaScript fallback, but normal JavaScript-enabled clicks should scroll without changing the visible URL hash.
+
+Keep reduced-motion handling for smooth scroll behavior.
+
+## Hero
+
+Current hero direction:
+
+- Uppercase headline.
+- Text is dark for accessibility.
+- `for open data` has a gold underline.
+- The CTA is a quiet text link, not a filled button.
+- The hero uses `min-h-svh`, top padding for the fixed navbar, and a small upward visual offset.
+
+Avoid making the gold accent text on white.
+
+## About section
+
+The About section is centered in the visible area below the fixed navbar.
+
+Do not add reveal or entrance animations to this section.
+
+The three values are:
+
+- Open source
+- Local-first
+- Community-driven
+
+The small divider line belongs between each value heading and its description, with matching vertical spacing above and below the line.
+
+## Projects section
+
+Project data lives in `src/data/projects.ts`.
+
+Current order:
+
+1. GanbaruAI
+2. Finance Grimoire
+3. Labor Grimoire
+4. Datasmith
+5. Federated Guild
+6. Readsonance
+
+GitHub URLs should use the lowercase organization path:
+
+```text
+https://github.com/opengrimoire/<repo>
+```
+
+Project tags are not shown visually. They are used for structured data in `src/pages/index.astro`.
+
+Project entries include a required `logo` field. Project icons are imported WebP assets from `src/assets/logos` so Astro can optimize them:
+
+```ts
+import appLogo from "../assets/logos/app-name.webp";
+
+logo: {
+  src: appLogo,
+  alt: "App name icon",
+}
+```
+
+The project layout is designed for app screenshots. Use the optional `screenshot` field when screenshots are available:
+
+```ts
+screenshot: {
+  src: "/screenshots/app-name.png",
+  alt: "App name interface screenshot",
+}
+```
+
+## Logos and assets
+
+Some SVG logos are temporary placeholders and may still use old off-palette colors. Do not redesign them unless the user provides replacement logos or explicitly asks.
+
+The current placeholder filenames include both older and newer slug variants. Do not delete old logo files unless the user asks for cleanup.
+
+## Motion
+
+There are no content reveal or card entrance animations.
+
+Allowed motion:
+
+- Smooth scroll for same-page navigation.
+- Small hover color transitions.
+
+Respect `prefers-reduced-motion`.
+
+## Accessibility and SEO
+
+Keep SEO metadata, canonical URL, sitemap support, and JSON-LD structured data intact.
+
+Interactive elements should have visible keyboard focus states.
+
+Repeated project GitHub links should keep project-specific `aria-label` values.
+
+Do not hide visible keyword text for SEO. If metadata is needed, prefer structured data.
