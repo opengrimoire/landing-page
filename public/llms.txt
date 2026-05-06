@@ -23,7 +23,7 @@ Every line of code is auditable and free to use under AGPL 3.0 or Apache 2.0 lic
 
 ### Local-first
 
-Your data stays on your device. No cloud dependency, no tracking, full control.
+Your data stays on your device. Lightweight, private, and secure by design.
 
 ### Community-driven
 
