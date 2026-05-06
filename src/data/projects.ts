@@ -1,58 +1,102 @@
+import type { ImageMetadata } from "astro";
+import datasmithLogo from "../assets/logos/datasmith.webp";
+import federatedGuildLogo from "../assets/logos/federated-guild.webp";
+import financeGrimoireLogo from "../assets/logos/finance-grimoire.webp";
+import ganbaruaiLogo from "../assets/logos/ganbaruai.webp";
+import laborGrimoireLogo from "../assets/logos/labor-grimoire.webp";
+import readsonanceLogo from "../assets/logos/readsonance.webp";
+
+export interface ProjectLogo {
+  src: ImageMetadata;
+  alt: string;
+}
+
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   name: string;
   slug: string;
   description: string;
   tags: string[];
+  logo: ProjectLogo;
   github?: string;
+  screenshot?: ProjectScreenshot;
 }
 
 export const projects: Project[] = [
   {
-    name: "Financial Grimoire",
-    slug: "financial-grimoire",
-    description:
-      "Access, export, visualize, analyze and chat with clean financial data from U.S. and Mexican public companies. Free, open-source, local, private-first and P2P-powered desktop app.",
-    tags: ["Desktop", "Open-source", "AI-powered", "P2P"],
-    github: "https://github.com/OpenGrimoire/financial-grimoire",
-  },
-  {
     name: "GanbaruAI",
     slug: "ganbaruai",
     description:
-      "Free, 100% open-source, private-first, productivity and note-taking local desktop/mobile app. Features a gamified and intelligent Calendar/Kanban, Pomodoro, mindless browsing stopper and more.",
+      "Productivity and note-taking app with a gamified intelligent Calendar/Kanban, Pomodoro, mindless browsing stopper and more.",
     tags: ["Desktop", "Mobile", "Open-source", "AI-powered"],
-    github: "https://github.com/OpenGrimoire/ganbaruai",
+    logo: {
+      src: ganbaruaiLogo,
+      alt: "GanbaruAI icon",
+    },
+    github: "https://github.com/opengrimoire/GanbaruAI",
   },
   {
-    name: "WizardApply",
-    slug: "wizardapply",
+    name: "Finance Grimoire",
+    slug: "finance-grimoire",
+    description:
+      "Access, export, visualize, analyze and chat with clean financial data from U.S. and Mexican public companies.",
+    tags: ["Desktop", "Open-source", "AI-powered", "P2P"],
+    logo: {
+      src: financeGrimoireLogo,
+      alt: "Finance Grimoire icon",
+    },
+    github: "https://github.com/opengrimoire/finance-grimoire",
+  },
+  {
+    name: "Labor Grimoire",
+    slug: "labor-grimoire",
     description:
       "Generate ATS-optimized CVs and cover letters, automate job applications, explore region-specific public job help resources, job market insights and scholarships.",
     tags: ["Desktop", "Open-source", "AI-powered"],
-    github: "https://github.com/OpenGrimoire/wizardapply",
+    logo: {
+      src: laborGrimoireLogo,
+      alt: "Labor Grimoire icon",
+    },
+    github: "https://github.com/opengrimoire/labor-grimoire",
   },
   {
-    name: "DataSmith",
+    name: "Datasmith",
     slug: "datasmith",
     description:
-      "Clean, transform, and intelligently anonymize raw data into production-ready databases. Free, open-source, local, and both dev and user-friendly desktop app.",
+      "Clean, transform and intelligently anonymize raw data into production-ready databases for developers and end users.",
     tags: ["Desktop", "Open-source", "AI-powered"],
-    github: "https://github.com/OpenGrimoire/datasmith",
+    logo: {
+      src: datasmithLogo,
+      alt: "Datasmith icon",
+    },
+    github: "https://github.com/opengrimoire/datasmith",
   },
   {
-    name: "FederatedGuild",
-    slug: "federatedguild",
+    name: "Federated Guild",
+    slug: "federated-guild",
     description:
-      "Free and open-source federated learning/analysis framework and app that lets organizations obtain insights and train models safely without sharing raw data.",
+      "Federated learning and analysis framework that lets organizations obtain insights and train models safely without sharing raw data.",
     tags: ["Framework", "Open-source", "Privacy"],
-    github: "https://github.com/OpenGrimoire/federatedguild",
+    logo: {
+      src: federatedGuildLogo,
+      alt: "Federated Guild icon",
+    },
+    github: "https://github.com/opengrimoire/federated-guild",
   },
   {
     name: "Readsonance",
     slug: "readsonance",
     description:
-      "Free and open-source e-reader that automatically matches Spotify/YouTube/local soundtracks to your reading context and progression.",
+      "E-reader that automatically matches Spotify, YouTube or local soundtracks to your reading context and progression.",
     tags: ["Desktop", "Open-source"],
-    github: "https://github.com/OpenGrimoire/readsonance",
+    logo: {
+      src: readsonanceLogo,
+      alt: "Readsonance icon",
+    },
+    github: "https://github.com/opengrimoire/readsonance",
   },
 ];

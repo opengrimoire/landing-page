@@ -1,73 +1,91 @@
 ---
+import { Image } from "astro:assets";
 import { projects } from "../data/projects";
 ---
 
-<section id="projects" class="bg-cream-dark py-24 sm:py-32">
+<section
+  id="projects"
+  class="scroll-mt-16 bg-cream-dark pt-14 pb-24 sm:pt-14 sm:pb-32"
+>
   <div class="mx-auto max-w-5xl px-6">
-    <div class="animate-on-scroll text-center">
+    <div class="mx-auto max-w-2xl text-center">
       <h2
-        class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
+        class="font-display text-3xl font-bold tracking-tight text-cream sm:text-4xl"
       >
         Projects
       </h2>
-      <p class="mt-4 text-base text-ink-light sm:text-lg">
+      <p class="mt-4 text-base text-cream sm:text-lg">
         Free, open-source tools for data, productivity and beyond.
       </p>
     </div>
 
-    <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-14 space-y-8">
       {
-        projects.map((project, i) => (
+        projects.map((project) => (
           <article
-            class="animate-on-scroll group flex flex-col border border-warm-border bg-cream p-6 transition-all duration-300 hover:border-amber-muted hover:shadow-sm"
-            style={`animation-delay: ${i * 80}ms`}
+            class="grid overflow-hidden bg-cream md:grid-cols-[minmax(320px,0.8fr)_minmax(0,1.2fr)]"
           >
-            <div class="flex items-center gap-3">
-              <img
-                src={`/logos/${project.slug}.svg`}
-                alt={`${project.name} logo`}
-                width="32"
-                height="32"
-                class="rounded"
-                loading="lazy"
-              />
-              <h3 class="font-display text-lg font-semibold text-ink">
-                {project.name}
-              </h3>
-            </div>
-            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink-light">
-              {project.description}
-            </p>
-            <div class="mt-5 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span class="border border-warm-border px-2 py-0.5 text-xs text-ink-faint">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-amber transition-colors duration-200 hover:text-amber-light"
-              >
-                View on GitHub
-                <svg
-                  class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke-width="2"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+            <div class="flex min-h-72 flex-col justify-between p-8 sm:min-h-80 sm:p-10">
+              <div>
+                <div class="flex items-center gap-3">
+                  <Image
+                    src={project.logo.src}
+                    alt=""
+                    width="32"
+                    height="32"
+                    class="h-8 w-8 rounded object-contain [filter:drop-shadow(0_1px_2px_rgb(45_39_37_/_0.14))]"
+                    loading="lazy"
+                    aria-hidden="true"
                   />
-                </svg>
-              </a>
-            )}
+                  <h3
+                    class="translate-y-px font-display text-2xl font-semibold text-ink"
+                  >
+                    {project.name}
+                  </h3>
+                </div>
+                <p class="mt-5 text-base leading-relaxed text-ink-light">
+                  {project.description}
+                </p>
+              </div>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.name} on GitHub`}
+                  class="mt-8 inline-flex w-fit items-center gap-2 bg-ink px-5 py-3 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-amber hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+                >
+                  View on GitHub
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+
+            <div class="flex min-h-72 items-center justify-center bg-parchment p-6 sm:min-h-80">
+              {project.screenshot ? (
+                <img
+                  src={project.screenshot.src}
+                  alt={project.screenshot.alt}
+                  class="h-full max-h-96 w-full object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="h-full min-h-60 w-full" aria-hidden="true"></div>
+              )}
+            </div>
           </article>
         ))
       }

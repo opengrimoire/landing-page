@@ -6,13 +6,28 @@ import Hero from "../components/hero.astro";
 import About from "../components/about.astro";
 import Projects from "../components/projects.astro";
 import Footer from "../components/footer.astro";
+import { projects } from "../data/projects";
 
-const title = "OpenGrimoire - Open tools for open data";
+const title = "Open Grimoire - Open tools for open data";
 const description =
   "Building a decentralized ecosystem to accelerate the adoption of open data governance, open-source policy systems and quality-of-life applications.";
+
+const projectStructuredData = projects.map((project) => ({
+  "@type": "SoftwareApplication",
+  name: project.name,
+  description: project.description,
+  keywords: project.tags.join(", "),
+  image: new URL(project.logo.src.src, Astro.site).href,
+  codeRepository: project.github,
+  url: project.github,
+}));
 ---
 
-<Base title={title} description={description}>
+<Base
+  title={title}
+  description={description}
+  extraStructuredData={projectStructuredData}
+>
   <Navbar />
   <main>
     <Hero />
