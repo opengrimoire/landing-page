@@ -19,6 +19,11 @@ const projectStructuredData = projects.map((project) => ({
   keywords: project.tags.join(", "),
   image: new URL(project.logo.src.src, Astro.site).href,
   codeRepository: project.github,
+  offers: {
+    "@type": "Offer",
+    price: 0,
+    priceCurrency: "USD",
+  },
   url: project.github,
 }));
 ---
