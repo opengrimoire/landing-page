@@ -163,6 +163,8 @@ Respect `prefers-reduced-motion`.
 
 Keep SEO metadata, canonical URL, sitemap support, and JSON-LD structured data intact.
 
+Keep `public/llms.txt` in sync with visible site content. Any change to the hero copy, mission, values, project names, project descriptions, project repository URLs or official external links should update `public/llms.txt` in the same change.
+
 Interactive elements should have visible keyboard focus states.
 
 Repeated project GitHub links should keep project-specific `aria-label` values.

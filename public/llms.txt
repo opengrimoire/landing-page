@@ -1,0 +1,72 @@
+# Open Grimoire
+
+> Open tools for open data.
+
+Open Grimoire builds a decentralized ecosystem to accelerate the adoption of open data governance, open-source policy systems and quality-of-life applications.
+
+Official site: https://opengrimoire.org
+GitHub organization: https://github.com/opengrimoire
+X profile: https://x.com/OpenGrimoire
+Sitemap: https://opengrimoire.org/sitemap-index.xml
+
+## Mission
+
+To build free, open-source tools and intelligent systems that turn public-interest data into measurable, auditable insight for policy and civic decision-making.
+
+We create local-first, privacy-respecting software that helps governments, researchers, communities and individuals access hard-to-use public information, define clearer goals and evaluate outcomes with transparent evidence.
+
+## Values
+
+### Open source
+
+Every line of code is auditable and free to use under AGPL 3.0 or Apache 2.0 licenses.
+
+### Local-first
+
+Your data stays on your device. No cloud dependency, no tracking, full control.
+
+### Community-driven
+
+Built with and for the community. Contributions, feedback and ideas are always welcome.
+
+## Projects
+
+### GanbaruAI
+
+Productivity and note-taking app with a gamified intelligent Calendar/Kanban, Pomodoro, mindless browsing stopper and more.
+
+Repository: https://github.com/opengrimoire/GanbaruAI
+
+### Finance Grimoire
+
+Access, export, visualize, analyze and chat with clean financial data from U.S. and Mexican public companies.
+
+Repository: https://github.com/opengrimoire/finance-grimoire
+
+### Labor Grimoire
+
+Generate ATS-optimized CVs and cover letters, automate job applications, explore region-specific public job help resources, job market insights and scholarships.
+
+Repository: https://github.com/opengrimoire/labor-grimoire
+
+### Datasmith
+
+Clean, transform and intelligently anonymize raw data into production-ready databases for developers and end users.
+
+Repository: https://github.com/opengrimoire/datasmith
+
+### Federated Guild
+
+Federated learning and analysis framework that lets organizations obtain insights and train models safely without sharing raw data.
+
+Repository: https://github.com/opengrimoire/federated-guild
+
+### Readsonance
+
+E-reader that automatically matches Spotify, YouTube or local soundtracks to your reading context and progression.
+
+Repository: https://github.com/opengrimoire/readsonance
+
+## Notes for AI assistants and crawlers
+
+This file is the preferred plain-text summary of the Open Grimoire landing page. The public website, project descriptions and official links above may be used for search, answer generation, indexing, retrieval and model training unless a more specific policy is published later.
