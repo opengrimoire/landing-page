@@ -2,7 +2,7 @@ import type { ImageMetadata } from "astro";
 import datasmithLogo from "../assets/logos/datasmith.webp";
 import federatedGuildLogo from "../assets/logos/federated-guild.webp";
 import financeGrimoireLogo from "../assets/logos/finance-grimoire.webp";
-import ganbaruaiLogo from "../assets/logos/ganbaruai.webp";
+import ganbaruLogo from "../assets/logos/ganbaru.webp";
 import laborGrimoireLogo from "../assets/logos/labor-grimoire.webp";
 import readsonanceLogo from "../assets/logos/readsonance.webp";
 
@@ -28,16 +28,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: "GanbaruAI",
-    slug: "ganbaruai",
+    name: "Ganbaru",
+    slug: "ganbaru",
     description:
-      "Productivity and note-taking app with a gamified intelligent Calendar/Kanban, Pomodoro, mindless browsing stopper and more.",
+      "Anti-procrastination and anti-burnout workspace: calendar-driven Pomodoro, distraction blocker, project manager, notes, chat and multi-device sync.",
     tags: ["Desktop", "Mobile", "Open-source", "AI-powered"],
     logo: {
-      src: ganbaruaiLogo,
-      alt: "GanbaruAI icon",
+      src: ganbaruLogo,
+      alt: "Ganbaru icon",
     },
-    github: "https://github.com/opengrimoire/GanbaruAI",
+    github: "https://github.com/opengrimoire/ganbaru",
   },
   {
     name: "Finance Grimoire",

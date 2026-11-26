@@ -31,11 +31,11 @@ Built with and for the community. Contributions, feedback and ideas are always w
 
 ## Projects
 
-### GanbaruAI
+### Ganbaru
 
-Productivity and note-taking app with a gamified intelligent Calendar/Kanban, Pomodoro, mindless browsing stopper and more.
+Anti-procrastination and anti-burnout workspace: calendar-driven Pomodoro, distraction blocker, project manager, notes, chat and multi-device sync.
 
-Repository: https://github.com/opengrimoire/GanbaruAI
+Repository: https://github.com/opengrimoire/ganbaru
 
 ### Finance Grimoire
 

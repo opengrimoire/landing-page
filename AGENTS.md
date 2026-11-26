@@ -107,7 +107,7 @@ Project data lives in `src/data/projects.ts`.
 
 Current order:
 
-1. GanbaruAI
+1. Ganbaru
 2. Finance Grimoire
 3. Labor Grimoire
 4. Datasmith
