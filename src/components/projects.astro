@@ -47,7 +47,42 @@ import { projects } from "../data/projects";
                   {project.description}
                 </p>
               </div>
-              {project.github && (
+              {project.page ? (
+                <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <a
+                    href={project.page}
+                    aria-label={`Learn more about ${project.name}`}
+                    class="inline-flex w-fit items-center gap-2 bg-ink px-5 py-3 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-amber hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+                  >
+                    Learn more
+                    <svg
+                      class="h-3.5 w-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="2"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                      />
+                    </svg>
+                  </a>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name} source code on GitHub`}
+                      class="inline-flex w-fit items-center text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+                    >
+                      Source
+                    </a>
+                  )}
+                </div>
+              ) : project.github && (
                 <a
                   href={project.github}
                   target="_blank"

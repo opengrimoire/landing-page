@@ -35,7 +35,25 @@ Built with and for the community. Contributions, feedback and ideas are always w
 
 Anti-procrastination and anti-burnout workspace: calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.
 
+Page: https://opengrimoire.org/ganbaru/
 Repository: https://github.com/opengrimoire/ganbaru
+Download: https://github.com/opengrimoire/ganbaru/releases/latest (Windows 10 or 11 x64: .exe or .msi; Linux x64: .deb, .rpm, .AppImage, or `yay -S ganbaru-bin` from the AUR. macOS, Android and iOS are not available yet. Early release under heavy development.)
+
+Free, local and open source under AGPL-3.0. No account, ads or telemetry.
+
+Features:
+
+- Calendar-driven pomodoro: plan your day as usual and the pomodoro will run by itself.
+- No distractions while you work: the sites and apps you pick stay closed while the pomodoro runs, and reopen when it ends.
+- Shared limits on every device: set a daily or weekly limit for the sites and apps you pick, shared by all your devices.
+- Your playlists start automatically: mix YouTube and local music in your playlists, and they'll play as soon as a work session or break begins.
+- Organize your work in projects: split a big goal into small tasks and follow each one from start to finish.
+- Set up once, use every day: set a project's default pomodoro and playlists, and its events will use them automatically.
+- Notes for each project: format your pages with Markdown or slash commands.
+- Write it down before it slips away: jot down quick notes in seconds and sort them with tags you can filter by.
+- Bring in AI only when you want it: chat with AI agents like Claude, Codex, or Cursor that work right inside your project's folder.
+- Use the AI agents you already have: Ganbaru works with the AI agents on your computer, using your own accounts.
+- Free and open source: your data stays on your devices and syncs directly between them, with no account, ads, or telemetry. App and code are yours forever.
 
 ### Finance Grimoire
 

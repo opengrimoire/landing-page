@@ -3,13 +3,17 @@ interface JsonLdObject {
   [key: string]: unknown;
 }
 
+/** Color theme of a page. `ganbaru` uses the Ganbaru app's dark palette, defined in `src/styles/global.css`. */
+type SiteTheme = "default" | "ganbaru";
+
 interface Props {
   title: string;
   description: string;
   extraStructuredData?: JsonLdObject[];
+  theme?: SiteTheme;
 }
 
-const { title, description, extraStructuredData = [] } = Astro.props;
+const { title, description, extraStructuredData = [], theme = "default" } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const organizationLogoUrl = new URL("/logos/opengrimoire.svg", Astro.site).href;
 const socialImageUrl = new URL("/og/open-grimoire.png", Astro.site).href;
@@ -42,7 +46,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme === "default" ? undefined : theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

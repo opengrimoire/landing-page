@@ -1,0 +1,134 @@
+/**
+ * Content of the Ganbaru landing page at `/ganbaru/`.
+ *
+ * Feature texts follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in the same order.
+ * Keep them in sync when the tour changes, and keep `public/llms.txt` in sync with this file.
+ */
+
+/** Optional media shown beside a feature, such as an onboarding animation. */
+export interface FeatureMedia {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface GanbaruFeature {
+  id: string;
+  headline: string;
+  body: string;
+  media?: FeatureMedia;
+}
+
+/** One installer for a platform. `pattern` matches the release asset name. */
+export interface DownloadOption {
+  label: string;
+  detail: string;
+  pattern: RegExp;
+}
+
+export interface DownloadPlatform {
+  id: string;
+  name: string;
+  requirement: string;
+  options: DownloadOption[];
+  /** A command-line install, shown as copyable text. */
+  command?: { label: string; value: string };
+}
+
+export const ganbaru = {
+  name: "Ganbaru",
+  repository: "opengrimoire/ganbaru",
+  githubUrl: "https://github.com/opengrimoire/ganbaru",
+  releasesUrl: "https://github.com/opengrimoire/ganbaru/releases/latest",
+  /** Prefix of the app's release tags, such as `app-v0.1.13`. */
+  releaseTagPrefix: "app-v",
+  license: "AGPL-3.0",
+  tagline: "Anti-procrastination and anti-burnout workspace.",
+  summary:
+    "Calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.",
+  promise: "Free, local and open source. No account, ads or telemetry.",
+  stability: "Early release: Ganbaru is under heavy development and may be unstable.",
+  unavailable: "macOS, Android and iOS are not available yet.",
+} as const;
+
+export const ganbaruDownloads: DownloadPlatform[] = [
+  {
+    id: "windows",
+    name: "Windows",
+    requirement: "Windows 10 or 11, x64",
+    options: [
+      { label: "Installer", detail: ".exe", pattern: /_x64-setup\.exe$/ },
+      { label: "MSI package", detail: ".msi", pattern: /_x64_[^/]*\.msi$/ },
+    ],
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    requirement: "x64",
+    options: [
+      { label: "Ubuntu, Debian, Mint", detail: ".deb", pattern: /_amd64\.deb$/ },
+      { label: "Fedora, RHEL, openSUSE", detail: ".rpm", pattern: /\.x86_64\.rpm$/ },
+      { label: "Other distributions", detail: ".AppImage", pattern: /_amd64\.AppImage$/ },
+    ],
+    command: { label: "Arch, Manjaro, EndeavourOS (AUR)", value: "yay -S ganbaru-bin" },
+  },
+];
+
+export const ganbaruFeatures: GanbaruFeature[] = [
+  {
+    id: "calendar",
+    headline: "Calendar-driven pomodoro",
+    body: "Plan your day as usual and the pomodoro will run by itself.",
+  },
+  {
+    id: "blocking",
+    headline: "No distractions while you work",
+    body: "The sites and apps you pick stay closed while the pomodoro runs, and reopen when it ends.",
+  },
+  {
+    id: "limits",
+    headline: "Shared limits on every device",
+    body: "Set a daily or weekly limit for the sites and apps you pick, shared by all your devices.",
+  },
+  {
+    id: "music",
+    headline: "Your playlists start automatically",
+    body: "Mix YouTube and local music in your playlists, and they'll play as soon as a work session or break begins.",
+  },
+  {
+    id: "tasks",
+    headline: "Organize your work in projects",
+    body: "Split a big goal into small tasks and follow each one from start to finish.",
+  },
+  {
+    id: "projects",
+    headline: "Set up once, use every day",
+    body: "Set a project's default pomodoro and playlists, and its events will use them automatically.",
+  },
+  {
+    id: "notes",
+    headline: "Notes for each project",
+    body: "Format your pages with Markdown or slash commands.",
+  },
+  {
+    id: "quick-notes",
+    headline: "Write it down before it slips away",
+    body: "Jot down quick notes in seconds and sort them with tags you can filter by.",
+  },
+  {
+    id: "chat",
+    headline: "Bring in AI only when you want it",
+    body: "Chat with AI agents like Claude, Codex, or Cursor that work right inside your project's folder.",
+  },
+  {
+    id: "agents",
+    headline: "Use the AI agents you already have",
+    body: "Ganbaru works with the AI agents on your computer, using your own accounts.",
+  },
+  {
+    id: "about",
+    headline: "Free and open source",
+    body: "Your data stays on your devices and syncs directly between them, with no account, ads, or telemetry. App and code are yours forever.",
+  },
+];

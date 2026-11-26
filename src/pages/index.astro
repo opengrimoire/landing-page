@@ -24,7 +24,7 @@ const projectStructuredData = projects.map((project) => ({
     price: 0,
     priceCurrency: "USD",
   },
-  url: project.github,
+  url: project.page ? new URL(project.page, Astro.site).href : project.github,
 }));
 ---
 

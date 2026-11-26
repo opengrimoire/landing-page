@@ -142,6 +142,19 @@ screenshot: {
 }
 ```
 
+A project with its own landing page sets the optional `page` field (for example `/ganbaru/`). Its card then shows a filled "Learn more" link to that page and a quiet "Source" link to GitHub, and its structured data `url` points to the page. Projects without a page keep the "View on GitHub" button.
+
+## Project pages
+
+Only Ganbaru has a page so far, at `src/pages/ganbaru/index.astro`.
+
+- Content lives in `src/data/ganbaru.ts`. Feature texts follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in tour order. Keep them in sync with the app.
+- Short description and download options come first, then the features.
+- Download links are resolved at build time from the latest GitHub release (`src/lib/github-release.ts`), matching asset names by pattern. If the release cannot be read, links fall back to the releases page and the build logs a warning. Set `GITHUB_TOKEN` in the build environment to avoid GitHub's anonymous rate limit.
+- A feature can take an optional `media` field (for example an onboarding animation). Features with media get a full-width row with the media beside the text.
+- The page uses `theme="ganbaru"` on the base layout. It remaps the shared color tokens to the Ganbaru app's dark palette in `src/styles/global.css`, so the navbar, footer and fonts stay the same with different colors. The Open Grimoire mark is drawn light through the `brand-mark` class.
+- The navbar links point to home page sections (`/#about`, `/#projects`) on pages other than the home page.
+
 ## Logos and assets
 
 Some SVG logos are temporary placeholders and may still use old off-palette colors. Do not redesign them unless the user provides replacement logos or explicitly asks.

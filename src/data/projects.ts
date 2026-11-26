@@ -23,6 +23,8 @@ export interface Project {
   tags: string[];
   logo: ProjectLogo;
   github?: string;
+  /** Path of the project's own landing page on this site, such as `/ganbaru/`. */
+  page?: string;
   screenshot?: ProjectScreenshot;
 }
 
@@ -38,6 +40,7 @@ export const projects: Project[] = [
       alt: "Ganbaru icon",
     },
     github: "https://github.com/opengrimoire/ganbaru",
+    page: "/ganbaru/",
   },
   {
     name: "Finance Grimoire",

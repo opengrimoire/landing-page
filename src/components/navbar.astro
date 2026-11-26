@@ -1,7 +1,14 @@
 ---
+/**
+ * Site header. On the home page, section links are same-page hashes that the layout scrolls to; other pages link back
+ * to those sections on the home page.
+ */
+const onHome = Astro.url.pathname === "/";
+const sectionHref = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
+  { label: "About", href: sectionHref("about") },
+  { label: "Projects", href: sectionHref("projects") },
 ];
 ---
 
@@ -13,6 +20,7 @@ const links = [
       aria-label="Home"
     >
       <img
+        class="brand-mark"
         src="/logos/opengrimoire.svg"
         alt="Open Grimoire logo"
         width="28"
