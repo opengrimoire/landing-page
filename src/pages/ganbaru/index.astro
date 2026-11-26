@@ -1,16 +1,17 @@
 ---
-import { Image } from "astro:assets";
 import "../../styles/global.css";
 import Base from "../../layouts/base.astro";
 import Navbar from "../../components/navbar.astro";
 import Footer from "../../components/footer.astro";
+import Hero from "../../components/ganbaru/hero.astro";
 import Downloads from "../../components/ganbaru/downloads.astro";
 import Features from "../../components/ganbaru/features.astro";
 import ganbaruLogo from "../../assets/logos/ganbaru.webp";
-import { ganbaru, ganbaruDownloads, ganbaruFeatures } from "../../data/ganbaru";
+import { ganbaru, ganbaruDownloads, ganbaruFeatures, resolveGanbaruDownloads } from "../../data/ganbaru";
 import { fetchLatestRelease } from "../../lib/github-release";
 
 const release = await fetchLatestRelease(ganbaru.repository, ganbaru.releaseTagPrefix);
+const platforms = resolveGanbaruDownloads(release);
 
 const title = "Ganbaru: anti-procrastination and anti-burnout app";
 const description = `${ganbaru.tagline} ${ganbaru.summary} ${ganbaru.promise}`;
@@ -46,48 +47,10 @@ const structuredData = [
 <Base title={title} description={description} extraStructuredData={structuredData} theme="ganbaru">
   <Navbar />
   <main>
-    <section class="pt-28 pb-16 sm:pt-32 sm:pb-20">
-      <div class="mx-auto max-w-5xl px-6">
-        <div class="flex items-center gap-4">
-          <Image
-            src={ganbaruLogo}
-            alt=""
-            width="56"
-            height="56"
-            class="h-14 w-14 rounded-xl"
-            loading="eager"
-            aria-hidden="true"
-          />
-          <h1 class="font-display text-5xl font-semibold text-ink sm:text-6xl">
-            {ganbaru.name}
-          </h1>
-        </div>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">
-          {ganbaru.tagline}
-          <span class="text-ink-light">{ganbaru.summary}</span>
-        </p>
-        <p class="mt-3 text-sm text-ink-light">{ganbaru.promise}</p>
-
-        <div class="mt-10">
-          <Downloads release={release} />
-        </div>
-
-        <p class="mt-6 text-sm text-ink-light">
-          {ganbaru.stability}
-          <a
-            href={ganbaru.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ganbaru source code on GitHub"
-            class="ml-1 text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
-          >
-            Source code
-          </a>
-        </p>
-      </div>
-    </section>
-
+    <Hero platforms={platforms} release={release} />
     <Features />
+    <div class="mx-auto max-w-5xl px-6"><hr class="border-quiet-border" /></div>
+    <Downloads platforms={platforms} release={release} />
   </main>
   <Footer />
 </Base>

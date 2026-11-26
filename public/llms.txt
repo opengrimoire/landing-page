@@ -37,7 +37,7 @@ Anti-procrastination and anti-burnout workspace: calendar-driven pomodoro, distr
 
 Page: https://opengrimoire.org/ganbaru/
 Repository: https://github.com/opengrimoire/ganbaru
-Download: https://github.com/opengrimoire/ganbaru/releases/latest (Windows 10 or 11 x64: .exe or .msi; Linux x64: .deb, .rpm, .AppImage, or `yay -S ganbaru-bin` from the AUR. macOS, Android and iOS are not available yet. Early release under heavy development.)
+Download: https://github.com/opengrimoire/ganbaru/releases/latest (Windows 10 or 11 x64: .exe or .msi; Linux x64: .deb, .rpm, .AppImage, or `yay -S ganbaru-bin` from the AUR; Android 10 or later: .apk. macOS and iOS are not available yet. Early release under heavy development.)
 
 Free, local and open source under AGPL-3.0. No account, ads or telemetry.
 

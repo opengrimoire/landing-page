@@ -149,10 +149,10 @@ A project with its own landing page sets the optional `page` field (for example 
 Only Ganbaru has a page so far, at `src/pages/ganbaru/index.astro`.
 
 - Content lives in `src/data/ganbaru.ts`. Feature texts follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in tour order. Keep them in sync with the app.
-- Short description and download options come first, then the features.
+- The hero is centered like a normal landing page: name, short description, and one download button for the visitor's system, detected in the browser (`src/components/ganbaru/hero.astro`). Without JavaScript or on an unknown system it links to the full download list. Features follow, then every download option.
 - Download links are resolved at build time from the latest GitHub release (`src/lib/github-release.ts`), matching asset names by pattern. If the release cannot be read, links fall back to the releases page and the build logs a warning. Set `GITHUB_TOKEN` in the build environment to avoid GitHub's anonymous rate limit.
-- Features are stacked one per row, never in columns. A feature can take an optional `media` field: a looping, silent onboarding animation (`.webm`, `.mp4`, and a `.webp` poster) stored in `public/ganbaru/tour/`. It spans the full width below the feature text, with its height capped so the headline, description and animation fit on screen together.
-- The page has its own look rather than copying the home page: left-aligned, one white background with no colored section backgrounds, thin divider lines, and rounded buttons.
+- Features are stacked and centered, headline above description, with no numbers and never in columns. A feature can take an optional `media` field: a looping, silent onboarding animation (`.webm`, `.mp4`, and a `.webp` poster) stored in `public/ganbaru/tour/`. It spans the full width below the feature text, with its height capped so the headline, description and animation fit on screen together.
+- One white background with no colored section backgrounds. Buttons are square like the home page; do not copy the app's rounded button style.
 - The page uses `theme="ganbaru"` on the base layout. It remaps the shared color tokens to the Ganbaru app's light palette in `src/styles/global.css`, so the navbar, footer and fonts stay the same with different colors. Do not use a dark palette here: the Open Grimoire mark does not work light on dark.
 - The navbar links point to home page sections (`/#about`, `/#projects`) on pages other than the home page.
 

@@ -5,6 +5,8 @@
  * Keep them in sync when the tour changes, and keep `public/llms.txt` in sync with this file.
  */
 
+import { findAssetUrl, type LatestRelease } from "../lib/github-release";
+
 /**
  * A looping, silent onboarding animation shown below a feature. Files live in `public/ganbaru/tour/`; paths are
  * site-relative, such as `/ganbaru/tour/calendar.webm`. The poster is shown while loading and instead of the video
@@ -33,8 +35,11 @@ export interface DownloadOption {
   pattern: RegExp;
 }
 
+/** Systems with a Ganbaru build. The download button detects them from the visitor's browser. */
+export type DownloadPlatformId = "windows" | "linux" | "android";
+
 export interface DownloadPlatform {
-  id: string;
+  id: DownloadPlatformId;
   name: string;
   requirement: string;
   options: DownloadOption[];
@@ -55,7 +60,7 @@ export const ganbaru = {
     "Calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.",
   promise: "Free, local and open source. No account, ads or telemetry.",
   stability: "Early release: Ganbaru is under heavy development and may be unstable.",
-  unavailable: "macOS, Android and iOS are not available yet.",
+  unavailable: "macOS and iOS are not available yet.",
 } as const;
 
 export const ganbaruDownloads: DownloadPlatform[] = [
@@ -79,7 +84,42 @@ export const ganbaruDownloads: DownloadPlatform[] = [
     ],
     command: { label: "Arch, Manjaro, EndeavourOS (AUR)", value: "yay -S ganbaru-bin" },
   },
+  {
+    id: "android",
+    name: "Android",
+    requirement: "Android 10 or later",
+    options: [{ label: "APK", detail: ".apk", pattern: /_android_universal\.apk$/ }],
+  },
 ];
+
+/**
+ * Systems the download button can detect but that have no build yet. The button shows `ganbaru.unavailable`
+ * for them instead of a download.
+ */
+export const ganbaruUnavailablePlatforms = ["macos", "ios"] as const;
+
+/** A download option with its resolved link. */
+export interface ResolvedDownloadOption extends DownloadOption {
+  href: string;
+}
+
+export interface ResolvedDownloadPlatform extends Omit<DownloadPlatform, "options"> {
+  options: ResolvedDownloadOption[];
+}
+
+/**
+ * Links every download option to its installer in `release`, or to the releases page when the release or the file
+ * is missing.
+ */
+export function resolveGanbaruDownloads(release: LatestRelease | undefined): ResolvedDownloadPlatform[] {
+  return ganbaruDownloads.map((platform) => ({
+    ...platform,
+    options: platform.options.map((option) => ({
+      ...option,
+      href: findAssetUrl(release, option.pattern) ?? ganbaru.releasesUrl,
+    })),
+  }));
+}
 
 export const ganbaruFeatures: GanbaruFeature[] = [
   {
