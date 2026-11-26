@@ -1,0 +1,32 @@
+---
+/**
+ * Closing call to action after the features: the download button for the visitor's system and a link back to every
+ * download option in the hero.
+ */
+import { ganbaru, type ResolvedDownloadPlatform } from "../../data/ganbaru";
+import DownloadButton from "./download-button.astro";
+
+interface Props {
+  platforms: ResolvedDownloadPlatform[];
+}
+
+const { platforms } = Astro.props;
+---
+
+<section class="border-t border-quiet-border py-20 text-center sm:py-24">
+  <div class="mx-auto max-w-2xl px-6">
+    <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Get {ganbaru.name}</h2>
+    <p class="mt-3 text-base text-ink-light">{ganbaru.promise}</p>
+    <div class="mt-8">
+      <DownloadButton platforms={platforms} fallbackHref="#download" />
+    </div>
+    <p class="mt-4 text-sm">
+      <a
+        href="#download"
+        class="text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+      >
+        Other platforms
+      </a>
+    </p>
+  </div>
+</section>

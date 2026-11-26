@@ -4,7 +4,7 @@ import Base from "../../layouts/base.astro";
 import Navbar from "../../components/navbar.astro";
 import Footer from "../../components/footer.astro";
 import Hero from "../../components/ganbaru/hero.astro";
-import Downloads from "../../components/ganbaru/downloads.astro";
+import ClosingCta from "../../components/ganbaru/closing-cta.astro";
 import Features from "../../components/ganbaru/features.astro";
 import ganbaruLogo from "../../assets/logos/ganbaru.webp";
 import { ganbaru, ganbaruDownloads, ganbaruFeatures, resolveGanbaruDownloads } from "../../data/ganbaru";
@@ -49,8 +49,7 @@ const structuredData = [
   <main>
     <Hero platforms={platforms} release={release} />
     <Features />
-    <div class="mx-auto max-w-5xl px-6"><hr class="border-quiet-border" /></div>
-    <Downloads platforms={platforms} release={release} />
+    <ClosingCta platforms={platforms} />
   </main>
   <Footer />
 </Base>

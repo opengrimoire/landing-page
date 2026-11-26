@@ -1,13 +1,14 @@
 ---
 /**
- * Ganbaru page hero with one download button for the visitor's system. Every system's button is rendered hidden;
- * a small script shows the one matching the browser. Without JavaScript, or on an unknown system, a generic button
- * leads to the full list of downloads.
+ * Ganbaru page hero: name, short description, a download button for the visitor's system, and every other download
+ * option below it so all of them can be seen at a glance.
  */
 import { Image } from "astro:assets";
 import ganbaruLogo from "../../assets/logos/ganbaru.webp";
-import { ganbaru, ganbaruUnavailablePlatforms, type ResolvedDownloadPlatform } from "../../data/ganbaru";
+import { ganbaru, type ResolvedDownloadPlatform } from "../../data/ganbaru";
 import type { LatestRelease } from "../../lib/github-release";
+import DownloadButton from "./download-button.astro";
+import Downloads from "./downloads.astro";
 
 interface Props {
   platforms: ResolvedDownloadPlatform[];
@@ -16,109 +17,44 @@ interface Props {
 
 const { platforms, release } = Astro.props;
 
-const buttonClasses =
-  "inline-flex items-center gap-3 bg-ink px-7 py-4 text-base font-semibold text-cream transition-colors duration-200 hover:bg-ink-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber";
 const linkClasses =
   "text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber";
 ---
 
 <section class="flex min-h-svh items-center justify-center pt-16">
-  <div class="mx-auto max-w-3xl -translate-y-3 px-6 py-16 text-center">
+  <div class="mx-auto w-full max-w-4xl px-6 py-14 text-center">
     <Image
       src={ganbaruLogo}
       alt=""
-      width="80"
-      height="80"
-      class="mx-auto h-20 w-20 rounded-2xl"
+      width="72"
+      height="72"
+      class="mx-auto h-[72px] w-[72px] rounded-2xl"
       loading="eager"
       aria-hidden="true"
     />
-    <h1 class="mt-6 font-display text-5xl font-bold uppercase text-ink sm:text-6xl md:text-7xl">
+    <h1 class="mt-5 font-display text-5xl font-bold uppercase text-ink sm:text-6xl md:text-7xl">
       {ganbaru.name}
     </h1>
-    <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
       {ganbaru.tagline}
     </p>
     <p class="mx-auto mt-2 max-w-xl text-base leading-relaxed text-ink-light">
       {ganbaru.summary}
     </p>
 
-    <div class="mt-10 flex min-h-14 items-center justify-center">
-      <a href="#download" data-download-fallback class={buttonClasses}>Download</a>
-      {
-        platforms.map((platform) => {
-          const option = platform.options[0];
-          return (
-            <a
-              href={option.href}
-              data-download-os={platform.id}
-              hidden
-              aria-label={`Download ${ganbaru.name} for ${platform.name} (${option.detail})`}
-              class={buttonClasses}
-            >
-              <svg
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15"
-                />
-              </svg>
-              Download for {platform.name}
-              <span class="font-normal opacity-70">{option.detail}</span>
-            </a>
-          );
-        })
-      }
-      {
-        ganbaruUnavailablePlatforms.map((id) => (
-          <p data-download-os={id} hidden class="text-base text-ink-light">
-            {ganbaru.unavailable}
-          </p>
-        ))
-      }
+    <div class="mt-9">
+      <DownloadButton platforms={platforms} fallbackHref="#download" />
     </div>
-
-    <p class="mt-5 text-sm text-ink-light">
+    <p class="mt-4 text-sm text-ink-light">
       {release ? `Version ${release.version}. ` : ""}{ganbaru.promise}
-    </p>
-    <p class="mt-1 text-sm text-ink-light">
-      <a href="#download" class={linkClasses}>Other platforms</a>
-      <span aria-hidden="true" class="mx-2">·</span>
-      <a href={ganbaru.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Ganbaru source code on GitHub" class={linkClasses}>
+      <a href={ganbaru.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Ganbaru source code on GitHub" class:list={["ml-1", linkClasses]}>
         Source code
       </a>
     </p>
-    <p class="mt-6 text-xs text-ink-light">{ganbaru.stability}</p>
+    <p class="mt-1 text-xs text-ink-light">{ganbaru.stability}</p>
+
+    <div class="mt-12">
+      <Downloads platforms={platforms} release={release} />
+    </div>
   </div>
 </section>
-
-<script>
-  type DetectedOs = "windows" | "linux" | "android" | "macos" | "ios";
-
-  /** Best-effort system detection from the user agent; returns `undefined` when unsure. */
-  function detectOs(): DetectedOs | undefined {
-    const ua = navigator.userAgent;
-    if (/Android/i.test(ua)) return "android";
-    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
-    // iPadOS reports itself as a Mac; touch support tells them apart.
-    if (/Macintosh/i.test(ua)) return navigator.maxTouchPoints > 1 ? "ios" : "macos";
-    if (/Windows/i.test(ua)) return "windows";
-    if (/CrOS/i.test(ua)) return undefined;
-    if (/Linux|X11/i.test(ua)) return "linux";
-    return undefined;
-  }
-
-  const os = detectOs();
-  const match = os ? document.querySelector<HTMLElement>(`[data-download-os="${os}"]`) : null;
-  if (match) {
-    match.hidden = false;
-    document.querySelector<HTMLElement>("[data-download-fallback]")?.setAttribute("hidden", "");
-  }
-</script>
