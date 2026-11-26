@@ -1,0 +1,202 @@
+---
+/**
+ * Download area in the style of a single main button: the installer for the visitor's system, a short line with the
+ * system, file size and version, and a dropdown with every other platform and format.
+ *
+ * Every system's button is rendered hidden and a small script shows the one matching the browser. Without JavaScript
+ * a generic button links to the release page; on an unknown system the dropdown starts open. Several pickers can
+ * share a page.
+ */
+import { ganbaru, ganbaruUnavailablePlatforms, type ResolvedDownloadPlatform } from "../../data/ganbaru";
+import type { LatestRelease } from "../../lib/github-release";
+
+interface Props {
+  platforms: ResolvedDownloadPlatform[];
+  release: LatestRelease | undefined;
+  /** Whether the dropdown opens below or above its toggle; use "above" near the end of the page. */
+  placement?: "below" | "above";
+}
+
+const { platforms, release, placement = "below" } = Astro.props;
+
+const sizeFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+
+/** Formats a byte count as megabytes, such as `95 MB`. */
+function formatSize(bytes: number): string {
+  return `${sizeFormat.format(bytes / 1_000_000)} MB`;
+}
+
+/** Joins the parts of a details line with a middle dot, skipping missing parts. */
+function metaLine(...parts: (string | undefined)[]): string {
+  return parts.filter((part): part is string => Boolean(part)).join(" · ");
+}
+
+const version = release ? `v${release.version}` : undefined;
+const releasePage = release?.pageUrl ?? ganbaru.releasesUrl;
+
+const buttonClasses =
+  "inline-flex items-center gap-3 bg-ink px-8 py-4 text-lg font-semibold text-cream transition-colors duration-200 hover:bg-ink-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber";
+const linkClasses =
+  "text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber";
+const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
+---
+
+<div data-download-picker class="flex flex-col items-center">
+  <div data-download-fallback class="flex flex-col items-center">
+    <a href={releasePage} class={buttonClasses}>
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d={downloadIcon} />
+      </svg>
+      Download {ganbaru.name}
+    </a>
+    {version && <p class="mt-3 text-base text-ink-light">{version}</p>}
+  </div>
+
+  {
+    platforms.map((platform) => {
+      const option = platform.options[0];
+      return (
+        <div data-download-os={platform.id} hidden class="flex flex-col items-center">
+          <a
+            href={option.href}
+            aria-label={`Download ${ganbaru.name} for ${platform.name} (${option.detail})`}
+            class={buttonClasses}
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d={downloadIcon} />
+            </svg>
+            Download {ganbaru.name}
+          </a>
+          <p class="mt-3 text-base text-ink-light">
+            <span class="font-semibold text-ink">{platform.name}</span>
+            {" · "}
+            {metaLine(option.detail, option.size ? formatSize(option.size) : undefined, version)}
+          </p>
+        </div>
+      );
+    })
+  }
+
+  {
+    ganbaruUnavailablePlatforms.map((id) => (
+      <p data-download-os={id} hidden class="text-base text-ink-light">
+        {ganbaru.unavailable}
+      </p>
+    ))
+  }
+
+  <details data-download-menu class="group relative mt-6">
+    <summary
+      class="inline-flex cursor-pointer list-none items-center gap-3 border border-quiet-border px-5 py-3 text-base text-ink transition-colors duration-200 select-none hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber [&::-webkit-details-marker]:hidden"
+    >
+      Other platforms and formats
+      <svg
+        class="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </summary>
+
+    <div
+      class:list={[
+        "absolute left-1/2 z-20 w-[min(26rem,calc(100vw-3rem))] -translate-x-1/2 border border-quiet-border bg-cream p-5 text-left shadow-lg",
+        placement === "below" ? "top-full mt-2" : "bottom-full mb-2",
+      ]}
+    >
+      <ul class="divide-y divide-quiet-border">
+        {
+          platforms.map((platform) => (
+            <li class="py-3 first:pt-0">
+              <p class="text-sm font-semibold text-ink">
+                {platform.name} <span class="font-normal text-ink-light">{platform.requirement}</span>
+              </p>
+              <ul class="mt-1.5 space-y-1 text-sm">
+                {platform.options.map((option) => (
+                  <li class="flex items-baseline justify-between gap-4">
+                    <a
+                      href={option.href}
+                      aria-label={`Download ${ganbaru.name} for ${platform.name}, ${option.label} (${option.detail})`}
+                      class={linkClasses}
+                    >
+                      {option.label}
+                    </a>
+                    <span class="shrink-0 text-ink-light tabular-nums">
+                      {metaLine(option.detail, option.size ? formatSize(option.size) : undefined)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {platform.command && (
+                <p class="mt-2 text-xs text-ink-light">
+                  {platform.command.label}:{" "}
+                  <code class="bg-parchment px-1.5 py-0.5 font-mono text-ink select-all">{platform.command.value}</code>
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-3 border-t border-quiet-border pt-3 text-xs leading-relaxed text-ink-light">
+        {ganbaru.unavailable} {ganbaru.stability}
+      </p>
+      <p class="mt-2 text-xs">
+        <a href={releasePage} class={linkClasses}>All files and checksums</a>
+        <span aria-hidden="true" class="mx-1.5 text-ink-light">·</span>
+        <a href={ganbaru.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Ganbaru source code on GitHub" class={linkClasses}>
+          Source code
+        </a>
+      </p>
+    </div>
+  </details>
+</div>
+
+<script>
+  type DetectedOs = "windows" | "linux" | "android" | "macos" | "ios";
+
+  /** Best-effort system detection from the user agent; returns `undefined` when unsure. */
+  function detectOs(): DetectedOs | undefined {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return "android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+    // iPadOS reports itself as a Mac; touch support tells them apart.
+    if (/Macintosh/i.test(ua)) return navigator.maxTouchPoints > 1 ? "ios" : "macos";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/CrOS/i.test(ua)) return undefined;
+    if (/Linux|X11/i.test(ua)) return "linux";
+    return undefined;
+  }
+
+  const os = detectOs();
+  const pickers = document.querySelectorAll<HTMLElement>("[data-download-picker]");
+  const menus = document.querySelectorAll<HTMLDetailsElement>("details[data-download-menu]");
+
+  for (const picker of pickers) {
+    const match = os ? picker.querySelector<HTMLElement>(`[data-download-os="${os}"]`) : null;
+    if (!match) continue;
+    match.hidden = false;
+    picker.querySelector<HTMLElement>("[data-download-fallback]")?.setAttribute("hidden", "");
+  }
+
+  // Menus close on a click outside them or on Escape, like a normal dropdown.
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(target)) menu.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector<HTMLElement>("summary")?.focus();
+    }
+  });
+</script>

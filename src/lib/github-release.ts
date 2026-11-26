@@ -7,6 +7,8 @@
 export interface ReleaseAsset {
   name: string;
   url: string;
+  /** File size in bytes. */
+  size: number;
 }
 
 /** The parts of a GitHub release the site needs. */
@@ -23,9 +25,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function parseAsset(value: unknown): ReleaseAsset | undefined {
   if (!isRecord(value)) return undefined;
-  const { name, browser_download_url: url } = value;
-  if (typeof name !== "string" || typeof url !== "string") return undefined;
-  return { name, url };
+  const { name, browser_download_url: url, size } = value;
+  if (typeof name !== "string" || typeof url !== "string" || typeof size !== "number") return undefined;
+  return { name, url, size };
 }
 
 /**
@@ -91,8 +93,8 @@ export function fetchLatestRelease(repository: string, tagPrefix: string): Promi
 /**
  * Finds the first asset whose name matches `pattern`.
  *
- * @returns The asset's download URL, or `undefined` when the release has no such file.
+ * @returns The asset, or `undefined` when the release is missing or has no such file.
  */
-export function findAssetUrl(release: LatestRelease | undefined, pattern: RegExp): string | undefined {
-  return release?.assets.find((asset) => pattern.test(asset.name))?.url;
+export function findAsset(release: LatestRelease | undefined, pattern: RegExp): ReleaseAsset | undefined {
+  return release?.assets.find((asset) => pattern.test(asset.name));
 }

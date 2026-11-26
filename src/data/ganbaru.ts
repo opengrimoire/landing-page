@@ -5,7 +5,7 @@
  * Keep them in sync when the tour changes, and keep `public/llms.txt` in sync with this file.
  */
 
-import { findAssetUrl, type LatestRelease } from "../lib/github-release";
+import { findAsset, type LatestRelease } from "../lib/github-release";
 
 /**
  * A looping, silent onboarding animation shown below a feature. Files live in `public/ganbaru/tour/`; paths are
@@ -101,6 +101,8 @@ export const ganbaruUnavailablePlatforms = ["macos", "ios"] as const;
 /** A download option with its resolved link. */
 export interface ResolvedDownloadOption extends DownloadOption {
   href: string;
+  /** File size in bytes, when the release could be read. */
+  size?: number;
 }
 
 export interface ResolvedDownloadPlatform extends Omit<DownloadPlatform, "options"> {
@@ -114,10 +116,10 @@ export interface ResolvedDownloadPlatform extends Omit<DownloadPlatform, "option
 export function resolveGanbaruDownloads(release: LatestRelease | undefined): ResolvedDownloadPlatform[] {
   return ganbaruDownloads.map((platform) => ({
     ...platform,
-    options: platform.options.map((option) => ({
-      ...option,
-      href: findAssetUrl(release, option.pattern) ?? ganbaru.releasesUrl,
-    })),
+    options: platform.options.map((option) => {
+      const asset = findAsset(release, option.pattern);
+      return { ...option, href: asset?.url ?? ganbaru.releasesUrl, size: asset?.size };
+    }),
   }));
 }
 

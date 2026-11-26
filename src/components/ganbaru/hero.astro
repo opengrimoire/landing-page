@@ -1,14 +1,12 @@
 ---
 /**
- * Ganbaru page hero: name, short description, a download button for the visitor's system, and every other download
- * option below it so all of them can be seen at a glance.
+ * Ganbaru page hero: name, short description and the download picker.
  */
 import { Image } from "astro:assets";
 import ganbaruLogo from "../../assets/logos/ganbaru.webp";
 import { ganbaru, type ResolvedDownloadPlatform } from "../../data/ganbaru";
 import type { LatestRelease } from "../../lib/github-release";
-import DownloadButton from "./download-button.astro";
-import Downloads from "./downloads.astro";
+import DownloadPicker from "./download-picker.astro";
 
 interface Props {
   platforms: ResolvedDownloadPlatform[];
@@ -16,13 +14,10 @@ interface Props {
 }
 
 const { platforms, release } = Astro.props;
-
-const linkClasses =
-  "text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber";
 ---
 
 <section class="flex min-h-svh items-center justify-center pt-16">
-  <div class="mx-auto w-full max-w-4xl px-6 py-14 text-center">
+  <div class="mx-auto w-full max-w-3xl -translate-y-4 px-6 py-14 text-center">
     <Image
       src={ganbaruLogo}
       alt=""
@@ -42,19 +37,8 @@ const linkClasses =
       {ganbaru.summary}
     </p>
 
-    <div class="mt-9">
-      <DownloadButton platforms={platforms} fallbackHref="#download" />
-    </div>
-    <p class="mt-4 text-sm text-ink-light">
-      {release ? `Version ${release.version}. ` : ""}{ganbaru.promise}
-      <a href={ganbaru.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Ganbaru source code on GitHub" class:list={["ml-1", linkClasses]}>
-        Source code
-      </a>
-    </p>
-    <p class="mt-1 text-xs text-ink-light">{ganbaru.stability}</p>
-
-    <div class="mt-12">
-      <Downloads platforms={platforms} release={release} />
+    <div class="mt-10">
+      <DownloadPicker platforms={platforms} release={release} />
     </div>
   </div>
 </section>
