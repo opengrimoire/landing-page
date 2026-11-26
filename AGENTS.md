@@ -148,9 +148,11 @@ Some SVG logos are temporary placeholders and may still use old off-palette colo
 
 Favicons and app icons are derived from the mark in `public/logos/opengrimoire.svg`:
 
-- `public/icon.svg`: adaptive favicon for modern browsers. Dark mark (`#2D2725`) in light mode, white mark (`#FFFFFF`) in dark mode through `prefers-color-scheme`.
-- `public/favicon.ico`: 16, 32, and 48 px rounded dark tile with white mark, fallback for browsers without SVG favicon support.
-- `public/apple-touch-icon.png` (180 px), `public/icon-192.png`, and `public/icon-512.png`: full-bleed dark square with white mark inside the maskable safe zone, used by iOS and `public/manifest.webmanifest`.
+All icons use the dark mark (`#2D2725`) on a white (`#FFFFFF`) tile, the same in light and dark themes. Do not use a white version of the mark; its fine details do not hold up.
+
+- `public/icon.svg`: rounded white tile, favicon for modern browsers.
+- `public/favicon.ico`: 16, 32, and 48 px version of the same rounded tile, fallback for browsers without SVG favicon support.
+- `public/apple-touch-icon.png` (180 px), `public/icon-192.png`, and `public/icon-512.png`: full-bleed white square with the mark inside the maskable safe zone, used by iOS and `public/manifest.webmanifest`.
 
 If the mark changes, regenerate all of these together so they stay consistent.
 
