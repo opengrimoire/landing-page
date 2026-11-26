@@ -33,7 +33,7 @@ Built with and for the community. Contributions, feedback and ideas are always w
 
 ### Ganbaru
 
-Anti-procrastination and anti-burnout workspace: calendar-driven pomodoro, distraction blocker, project manager, notes, chat and multi-device sync.
+Anti-procrastination and anti-burnout workspace: calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.
 
 Repository: https://github.com/opengrimoire/ganbaru
 
