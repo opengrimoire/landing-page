@@ -31,7 +31,7 @@ export const projects: Project[] = [
     name: "Ganbaru",
     slug: "ganbaru",
     description:
-      "Anti-procrastination and anti-burnout workspace: calendar-driven Pomodoro, distraction blocker, project manager, notes, chat and multi-device sync.",
+      "Anti-procrastination and anti-burnout workspace: calendar-driven pomodoro, distraction blocker, project manager, notes, chat and multi-device sync.",
     tags: ["Desktop", "Mobile", "Open-source", "AI-powered"],
     logo: {
       src: ganbaruLogo,
