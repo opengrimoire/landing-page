@@ -1,45 +1,78 @@
 ---
 /**
- * Ganbaru's features, in the order of the app's first-run tour. A feature with `media` gets a full-width row with
- * the media beside its text; the others share a two-column grid.
+ * Ganbaru's features, in the order of the app's first-run tour, stacked one per row. A feature's animation spans the
+ * full width below its text, capped in height so the headline, description and animation fit on screen together.
  */
 import { ganbaruFeatures } from "../../data/ganbaru";
 ---
 
-<section id="features" class="scroll-mt-16 bg-cream-dark py-20 sm:py-24">
+<section id="features" class="scroll-mt-16 pb-24">
   <div class="mx-auto max-w-5xl px-6">
-    <h2 class="text-center font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-      Features
-    </h2>
+    <h2 class="font-display text-3xl font-semibold text-ink sm:text-4xl">Features</h2>
+  </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
-      {
-        ganbaruFeatures.map((feature) => (
-          <article
-            id={feature.id}
-            class:list={[
-              "bg-cream p-8 sm:p-10",
-              feature.media && "grid items-center gap-8 md:col-span-2 md:grid-cols-2",
-            ]}
-          >
-            <div>
-              <h3 class="font-display text-2xl font-semibold text-ink">{feature.headline}</h3>
-              <p class="mt-4 text-base leading-relaxed text-ink-light">{feature.body}</p>
-            </div>
-            {feature.media && (
-              <img
-                src={feature.media.src}
-                alt={feature.media.alt}
+  <ol class="mt-8">
+    {
+      ganbaruFeatures.map((feature, index) => (
+        <li id={feature.id} class="scroll-mt-16 border-t border-quiet-border">
+          <div class="mx-auto grid max-w-5xl gap-2 px-6 py-8 md:grid-cols-[3rem_minmax(0,18rem)_minmax(0,1fr)] md:gap-8">
+            <span class="pt-1.5 text-sm text-ink-light tabular-nums" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 class="font-display text-2xl font-semibold text-ink">{feature.headline}</h3>
+            <p class="text-base leading-relaxed text-ink-light md:pt-1">{feature.body}</p>
+          </div>
+          {feature.media && (
+            <div class="mx-auto max-w-7xl px-6 pb-12">
+              <video
+                data-feature-video
+                class="mx-auto max-h-[calc(100svh-14rem)] w-full rounded-xl border border-quiet-border object-contain"
                 width={feature.media.width}
                 height={feature.media.height}
-                class="h-auto w-full"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </article>
-        ))
-      }
-    </div>
-  </div>
+                poster={feature.media.poster}
+                aria-label={feature.media.alt}
+                muted
+                loop
+                playsinline
+                preload="none"
+              >
+                <source src={feature.media.webm} type="video/webm" />
+                <source src={feature.media.mp4} type="video/mp4" />
+              </video>
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ol>
 </section>
+
+<script>
+  // Animations play only while visible and never when the visitor prefers reduced motion; the poster stays instead.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const videos = document.querySelectorAll<HTMLVideoElement>("video[data-feature-video]");
+
+  function play(video: HTMLVideoElement): void {
+    video.play().catch((error: unknown) => {
+      // Autoplay can be blocked by the browser; the poster remains visible, which is an acceptable state.
+      console.info("Feature animation did not start:", error);
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting && !reducedMotion.matches) play(video);
+        else video.pause();
+      }
+    },
+    { threshold: 0.4 },
+  );
+
+  videos.forEach((video) => observer.observe(video));
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) videos.forEach((video) => video.pause());
+  });
+</script>

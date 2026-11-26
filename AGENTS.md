@@ -151,8 +151,9 @@ Only Ganbaru has a page so far, at `src/pages/ganbaru/index.astro`.
 - Content lives in `src/data/ganbaru.ts`. Feature texts follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in tour order. Keep them in sync with the app.
 - Short description and download options come first, then the features.
 - Download links are resolved at build time from the latest GitHub release (`src/lib/github-release.ts`), matching asset names by pattern. If the release cannot be read, links fall back to the releases page and the build logs a warning. Set `GITHUB_TOKEN` in the build environment to avoid GitHub's anonymous rate limit.
-- A feature can take an optional `media` field (for example an onboarding animation). Features with media get a full-width row with the media beside the text.
-- The page uses `theme="ganbaru"` on the base layout. It remaps the shared color tokens to the Ganbaru app's dark palette in `src/styles/global.css`, so the navbar, footer and fonts stay the same with different colors. The Open Grimoire mark is drawn light through the `brand-mark` class.
+- Features are stacked one per row, never in columns. A feature can take an optional `media` field: a looping, silent onboarding animation (`.webm`, `.mp4`, and a `.webp` poster) stored in `public/ganbaru/tour/`. It spans the full width below the feature text, with its height capped so the headline, description and animation fit on screen together.
+- The page has its own look rather than copying the home page: left-aligned, one white background with no colored section backgrounds, thin divider lines, and rounded buttons.
+- The page uses `theme="ganbaru"` on the base layout. It remaps the shared color tokens to the Ganbaru app's light palette in `src/styles/global.css`, so the navbar, footer and fonts stay the same with different colors. Do not use a dark palette here: the Open Grimoire mark does not work light on dark.
 - The navbar links point to home page sections (`/#about`, `/#projects`) on pages other than the home page.
 
 ## Logos and assets
@@ -179,6 +180,7 @@ Allowed motion:
 
 - Smooth scroll for same-page navigation.
 - Small hover color transitions.
+- Feature animations on project pages. They play only while visible and stay on their poster frame when the visitor prefers reduced motion.
 
 Respect `prefers-reduced-motion`.
 

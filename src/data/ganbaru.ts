@@ -5,9 +5,15 @@
  * Keep them in sync when the tour changes, and keep `public/llms.txt` in sync with this file.
  */
 
-/** Optional media shown beside a feature, such as an onboarding animation. */
+/**
+ * A looping, silent onboarding animation shown below a feature. Files live in `public/ganbaru/tour/`; paths are
+ * site-relative, such as `/ganbaru/tour/calendar.webm`. The poster is shown while loading and instead of the video
+ * when the visitor prefers reduced motion.
+ */
 export interface FeatureMedia {
-  src: string;
+  webm: string;
+  mp4: string;
+  poster: string;
   alt: string;
   width: number;
   height: number;

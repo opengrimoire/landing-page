@@ -63,29 +63,23 @@
 }
 
 /*
- * Ganbaru pages use the Ganbaru app's dark palette. The shared color tokens are remapped, so the navbar, footer and
- * other shared components switch with no per-component changes.
+ * Ganbaru pages use the Ganbaru app's light palette on a single white background. The shared color tokens are
+ * remapped, so the navbar, footer and other shared components switch with no per-component changes.
  */
 [data-theme="ganbaru"] {
-  --color-cream: #27282a;
-  --color-cream-dark: #2e2f31;
-  --color-parchment: #333436;
-  --color-ink: #ececf2;
-  --color-ink-light: #9c9ca8;
-  --color-ink-faint: #9c9ca8;
-  --color-amber: #ececf2;
-  --color-quiet-border: rgb(255 255 255 / 0.1);
-  color-scheme: dark;
+  --color-cream: #ffffff;
+  --color-cream-dark: #ffffff;
+  --color-parchment: #f4f4f7;
+  --color-ink: #17171f;
+  --color-ink-light: #6f6f7a;
+  --color-ink-faint: #6f6f7a;
+  --color-amber: #404048;
+  --color-quiet-border: rgb(0 0 20 / 0.1);
 }
 
 [data-theme="ganbaru"] ::selection {
-  background-color: #606070;
-  color: #ececf2;
-}
-
-/* The Open Grimoire mark is dark; it is drawn light on dark themes. */
-[data-theme="ganbaru"] .brand-mark {
-  filter: brightness(0) invert(0.93);
+  background-color: rgb(37 99 235 / 0.28);
+  color: #17171f;
 }
 
 html {
