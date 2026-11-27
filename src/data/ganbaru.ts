@@ -28,12 +28,27 @@ export interface GanbaruFeature {
   media?: FeatureMedia;
 }
 
-/** One installer for a platform. `pattern` matches the release asset name. */
-export interface DownloadOption {
+/** An installer file from the latest release. `pattern` matches the release asset name. */
+export interface FileDownloadOption {
+  kind: "file";
   label: string;
+  /** File extension, such as `.deb`. */
   detail: string;
   pattern: RegExp;
 }
+
+/** An install through a package manager, shown as a copyable command. */
+export interface CommandDownloadOption {
+  kind: "command";
+  label: string;
+  /** Where the package comes from, such as `AUR`. */
+  detail: string;
+  command: string;
+  /** The package's page, linked from the label. */
+  href: string;
+}
+
+export type DownloadOption = FileDownloadOption | CommandDownloadOption;
 
 /** Systems with a Ganbaru build. The download button detects them from the visitor's browser. */
 export type DownloadPlatformId = "windows" | "linux" | "android";
@@ -41,10 +56,17 @@ export type DownloadPlatformId = "windows" | "linux" | "android";
 export interface DownloadPlatform {
   id: DownloadPlatformId;
   name: string;
-  requirement: string;
-  options: DownloadOption[];
-  /** A command-line install, shown as copyable text. */
-  command?: { label: string; value: string };
+  /** Supported system versions, shown in parentheses after the name, such as `10 and 11`. */
+  versions?: string;
+  /** CPU architecture, such as `x64`. */
+  architecture?: string;
+  /** The first option is a file and is what the main download button offers for this system. */
+  options: [FileDownloadOption, ...DownloadOption[]];
+}
+
+/** A platform's name with its supported versions, such as `Windows (10 and 11)`. */
+export function platformTitle(platform: Pick<DownloadPlatform, "name" | "versions">): string {
+  return platform.versions ? `${platform.name} (${platform.versions})` : platform.name;
 }
 
 export const ganbaru = {
@@ -67,30 +89,40 @@ export const ganbaruDownloads: DownloadPlatform[] = [
   {
     id: "windows",
     name: "Windows",
-    requirement: "Windows 10 or 11, x64",
+    versions: "10 and 11",
+    architecture: "x64",
     options: [
-      { label: "Installer", detail: ".exe", pattern: /_x64-setup\.exe$/ },
-      { label: "MSI package", detail: ".msi", pattern: /_x64_[^/]*\.msi$/ },
+      { kind: "file", label: "Installer", detail: ".exe", pattern: /_x64-setup\.exe$/ },
+      { kind: "file", label: "MSI package", detail: ".msi", pattern: /_x64_[^/]*\.msi$/ },
     ],
   },
   {
     id: "linux",
     name: "Linux",
-    requirement: "x64",
+    architecture: "x64",
     options: [
-      { label: "Ubuntu, Debian, Mint", detail: ".deb", pattern: /_amd64\.deb$/ },
-      { label: "Fedora, RHEL, openSUSE", detail: ".rpm", pattern: /\.x86_64\.rpm$/ },
-      { label: "Other distributions", detail: ".AppImage", pattern: /_amd64\.AppImage$/ },
+      { kind: "file", label: "Ubuntu, Debian, Mint", detail: ".deb", pattern: /_amd64\.deb$/ },
+      { kind: "file", label: "Fedora, RHEL, openSUSE", detail: ".rpm", pattern: /\.x86_64\.rpm$/ },
+      {
+        kind: "command",
+        label: "Arch, Manjaro, EndeavourOS",
+        detail: "AUR",
+        command: "yay -S ganbaru-bin",
+        href: "https://aur.archlinux.org/packages/ganbaru-bin",
+      },
+      { kind: "file", label: "Other distributions", detail: ".AppImage", pattern: /_amd64\.AppImage$/ },
     ],
-    command: { label: "Arch, Manjaro, EndeavourOS (AUR)", value: "yay -S ganbaru-bin" },
   },
   {
     id: "android",
     name: "Android",
-    requirement: "Android 10 or later",
-    options: [{ label: "APK", detail: ".apk", pattern: /_android_universal\.apk$/ }],
+    versions: "10 and later",
+    options: [{ kind: "file", label: "APK", detail: ".apk", pattern: /_android_universal\.apk$/ }],
   },
 ];
+
+/** Systems without a build yet, listed with their status in the download menu. */
+export const ganbaruUpcoming = { name: "macOS and iOS", status: "Under development" } as const;
 
 /**
  * Systems the download button can detect but that have no build yet. The button shows `ganbaru.unavailable`
@@ -98,29 +130,37 @@ export const ganbaruDownloads: DownloadPlatform[] = [
  */
 export const ganbaruUnavailablePlatforms = ["macos", "ios"] as const;
 
-/** A download option with its resolved link. */
-export interface ResolvedDownloadOption extends DownloadOption {
+/** An installer file with its resolved link. */
+export interface ResolvedFileOption extends FileDownloadOption {
   href: string;
   /** File size in bytes, when the release could be read. */
   size?: number;
 }
 
+export type ResolvedDownloadOption = ResolvedFileOption | CommandDownloadOption;
+
 export interface ResolvedDownloadPlatform extends Omit<DownloadPlatform, "options"> {
-  options: ResolvedDownloadOption[];
+  options: [ResolvedFileOption, ...ResolvedDownloadOption[]];
 }
 
-/**
- * Links every download option to its installer in `release`, or to the releases page when the release or the file
- * is missing.
- */
+/** Links an installer to its file in `release`, or to the releases page when the release or the file is missing. */
+function resolveFile(option: FileDownloadOption, release: LatestRelease | undefined): ResolvedFileOption {
+  const asset = findAsset(release, option.pattern);
+  return { ...option, href: asset?.url ?? ganbaru.releasesUrl, size: asset?.size };
+}
+
+/** Resolves every installer link of every platform against `release`. Commands are kept as they are. */
 export function resolveGanbaruDownloads(release: LatestRelease | undefined): ResolvedDownloadPlatform[] {
-  return ganbaruDownloads.map((platform) => ({
-    ...platform,
-    options: platform.options.map((option) => {
-      const asset = findAsset(release, option.pattern);
-      return { ...option, href: asset?.url ?? ganbaru.releasesUrl, size: asset?.size };
-    }),
-  }));
+  return ganbaruDownloads.map((platform) => {
+    const [primary, ...others] = platform.options;
+    return {
+      ...platform,
+      options: [
+        resolveFile(primary, release),
+        ...others.map((option) => (option.kind === "file" ? resolveFile(option, release) : option)),
+      ],
+    };
+  });
 }
 
 export const ganbaruFeatures: GanbaruFeature[] = [

@@ -7,7 +7,7 @@ import Hero from "../../components/ganbaru/hero.astro";
 import ClosingCta from "../../components/ganbaru/closing-cta.astro";
 import Features from "../../components/ganbaru/features.astro";
 import ganbaruLogo from "../../assets/logos/ganbaru.webp";
-import { ganbaru, ganbaruDownloads, ganbaruFeatures, resolveGanbaruDownloads } from "../../data/ganbaru";
+import { ganbaru, ganbaruDownloads, ganbaruFeatures, platformTitle, resolveGanbaruDownloads } from "../../data/ganbaru";
 import { fetchLatestRelease } from "../../lib/github-release";
 
 const release = await fetchLatestRelease(ganbaru.repository, ganbaru.releaseTagPrefix);
@@ -25,7 +25,7 @@ const structuredData = [
     url: pageUrl,
     image: new URL(ganbaruLogo.src, Astro.site).href,
     applicationCategory: "ProductivityApplication",
-    operatingSystem: ganbaruDownloads.map((platform) => `${platform.name} (${platform.requirement})`).join(", "),
+    operatingSystem: ganbaruDownloads.map(platformTitle).join(", "),
     ...(release && { softwareVersion: release.version, downloadUrl: release.pageUrl }),
     featureList: ganbaruFeatures.map((feature) => feature.headline),
     license: `https://spdx.org/licenses/${ganbaru.license}.html`,
