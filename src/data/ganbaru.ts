@@ -102,7 +102,7 @@ export const ganbaruDownloads: DownloadPlatform[] = [
       { kind: "file", label: "Fedora, RHEL, openSUSE", detail: ".rpm", pattern: /\.x86_64\.rpm$/ },
       {
         kind: "command",
-        label: "Arch, Manjaro, EndeavourOS",
+        label: "Arch-based distributions",
         command: "yay -S ganbaru-bin",
         href: "https://aur.archlinux.org/packages/ganbaru-bin",
       },
