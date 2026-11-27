@@ -41,8 +41,6 @@ export interface FileDownloadOption {
 export interface CommandDownloadOption {
   kind: "command";
   label: string;
-  /** Where the package comes from, such as `AUR`. */
-  detail: string;
   command: string;
   /** The package's page, linked from the label. */
   href: string;
@@ -81,7 +79,6 @@ export const ganbaru = {
   summary:
     "Calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.",
   promise: "Free, local and open source. No account, ads or telemetry.",
-  stability: "Early release: Ganbaru is under heavy development and may be unstable.",
   unavailable: "macOS and iOS are not available yet.",
 } as const;
 
@@ -106,7 +103,6 @@ export const ganbaruDownloads: DownloadPlatform[] = [
       {
         kind: "command",
         label: "Arch, Manjaro, EndeavourOS",
-        detail: "AUR",
         command: "yay -S ganbaru-bin",
         href: "https://aur.archlinux.org/packages/ganbaru-bin",
       },
