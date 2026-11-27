@@ -108,8 +108,7 @@ const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
             platforms.map((platform) => (
               <li class="py-3 first:pt-0">
                 <p class="text-sm font-semibold text-ink">
-                  {platformTitle(platform)}{" "}
-                  {platform.architecture && <span class="font-normal text-ink-light">{platform.architecture}</span>}
+                  {platformTitle(platform)}
                 </p>
                 <ul class="mt-1.5 space-y-1.5 text-sm">
                   {platform.options.map((option) =>

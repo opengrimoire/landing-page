@@ -56,8 +56,6 @@ export interface DownloadPlatform {
   name: string;
   /** Supported system versions, shown in parentheses after the name, such as `10 and 11`. */
   versions?: string;
-  /** CPU architecture, such as `x64`. */
-  architecture?: string;
   /** The first option is a file and is what the main download button offers for this system. */
   options: [FileDownloadOption, ...DownloadOption[]];
 }
@@ -87,7 +85,6 @@ export const ganbaruDownloads: DownloadPlatform[] = [
     id: "windows",
     name: "Windows",
     versions: "10 and 11",
-    architecture: "x64",
     options: [
       { kind: "file", label: "Installer", detail: ".exe", pattern: /_x64-setup\.exe$/ },
       { kind: "file", label: "MSI package", detail: ".msi", pattern: /_x64_[^/]*\.msi$/ },
@@ -96,7 +93,6 @@ export const ganbaruDownloads: DownloadPlatform[] = [
   {
     id: "linux",
     name: "Linux",
-    architecture: "x64",
     options: [
       { kind: "file", label: "Ubuntu, Debian, Mint", detail: ".deb", pattern: /_amd64\.deb$/ },
       { kind: "file", label: "Fedora, RHEL, openSUSE", detail: ".rpm", pattern: /\.x86_64\.rpm$/ },
