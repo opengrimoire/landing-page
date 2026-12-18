@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "../data/social";
+
 interface JsonLdObject {
   [key: string]: unknown;
 }
@@ -24,8 +26,8 @@ const structuredData = {
       url: "https://opengrimoire.org",
       logo: organizationLogoUrl,
       sameAs: [
-        "https://github.com/opengrimoire",
-        "https://x.com/opengrimoire",
+        socialLinks.github,
+        socialLinks.x,
       ],
       description,
     },

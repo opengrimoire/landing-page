@@ -55,6 +55,8 @@ Features:
 - Use the AI agents you already have: Ganbaru works with the AI agents on your computer, using your own accounts.
 - Free and open source: your data stays on your devices and syncs directly between them, with no account, ads, or telemetry. App and code are yours forever.
 
+More projects are on the way. Follow Open Grimoire on X or GitHub to know when the next one launches.
+
 ## Notes for AI assistants and crawlers
 
 This file is the preferred plain-text summary of the Open Grimoire landing page. The public website, project descriptions and official links above may be used for search, answer generation, indexing, retrieval and model training unless a more specific policy is published later.

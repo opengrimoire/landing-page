@@ -105,6 +105,8 @@ Project data lives in `src/data/projects.ts`.
 
 Only projects that are usable today are listed, which for now is Ganbaru. Add others when they are ready.
 
+A closing section (`src/components/follow.astro`) says more projects are on the way and links to X and GitHub. Profile URLs live in `src/data/social.ts`.
+
 The section uses the same component as the Ganbaru features, `src/components/showcase.astro`: centered headline, description below, a quiet text link, and an optional full-width animation (`media`). Do not bring back cards, filled project buttons or side-by-side image areas.
 
 A project with its own landing page sets the optional `page` field (for example `/ganbaru/`); its link is then "Learn more" and its structured data `url` points to the page. Projects without a page link to GitHub instead.

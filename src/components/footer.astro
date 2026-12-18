@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "../data/social";
+
 const year = new Date().getFullYear();
 ---
 
@@ -21,7 +23,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="flex items-center gap-5">
       <a
-        href="https://github.com/opengrimoire"
+        href={socialLinks.github}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
@@ -35,7 +37,7 @@ const year = new Date().getFullYear();
         </svg>
       </a>
       <a
-        href="https://x.com/opengrimoire"
+        href={socialLinks.x}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"

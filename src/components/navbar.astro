@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "../data/social";
+
 /**
  * Site header. On the home page, section links are same-page hashes that the layout scrolls to; other pages link back
  * to those sections on the home page.
@@ -45,7 +47,7 @@ const links = [
       }
       <div class="flex items-center gap-4">
         <a
-          href="https://github.com/opengrimoire"
+          href={socialLinks.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
@@ -64,7 +66,7 @@ const links = [
           </svg>
         </a>
         <a
-          href="https://x.com/opengrimoire"
+          href={socialLinks.x}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="X (Twitter)"
@@ -122,7 +124,7 @@ const links = [
     }
     <div class="mt-3 flex items-center gap-4 pt-4">
       <a
-        href="https://github.com/opengrimoire"
+        href={socialLinks.github}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
@@ -136,7 +138,7 @@ const links = [
         </svg>
       </a>
       <a
-        href="https://x.com/opengrimoire"
+        href={socialLinks.x}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"
