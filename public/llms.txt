@@ -55,36 +55,6 @@ Features:
 - Use the AI agents you already have: Ganbaru works with the AI agents on your computer, using your own accounts.
 - Free and open source: your data stays on your devices and syncs directly between them, with no account, ads, or telemetry. App and code are yours forever.
 
-### Finance Grimoire
-
-Access, export, visualize, analyze and chat with clean financial data from U.S. and Mexican public companies.
-
-Repository: https://github.com/opengrimoire/finance-grimoire
-
-### Labor Grimoire
-
-Generate ATS-optimized CVs and cover letters, automate job applications, explore region-specific public job help resources, job market insights and scholarships.
-
-Repository: https://github.com/opengrimoire/labor-grimoire
-
-### Datasmith
-
-Clean, transform and intelligently anonymize raw data into production-ready databases for developers and end users.
-
-Repository: https://github.com/opengrimoire/datasmith
-
-### Federated Guild
-
-Federated learning and analysis framework that lets organizations obtain insights and train models safely without sharing raw data.
-
-Repository: https://github.com/opengrimoire/federated-guild
-
-### Readsonance
-
-E-reader that automatically matches Spotify, YouTube or local soundtracks to your reading context and progression.
-
-Repository: https://github.com/opengrimoire/readsonance
-
 ## Notes for AI assistants and crawlers
 
 This file is the preferred plain-text summary of the Open Grimoire landing page. The public website, project descriptions and official links above may be used for search, answer generation, indexing, retrieval and model training unless a more specific policy is published later.

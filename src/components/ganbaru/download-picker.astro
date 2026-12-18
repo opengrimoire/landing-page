@@ -42,8 +42,8 @@ const releasePage = release?.pageUrl ?? ganbaru.releasesUrl;
 const menuLabel = "Other platforms and formats";
 
 const focusClasses =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber";
-const buttonClasses = `inline-flex items-center gap-3 bg-ink px-8 py-4 text-lg font-semibold text-cream transition-colors duration-200 hover:bg-ink-light ${focusClasses}`;
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+const buttonClasses = `inline-flex items-center gap-3 bg-ink px-8 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:bg-ink-light ${focusClasses}`;
 const linkClasses = `text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink ${focusClasses}`;
 const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
 ---
@@ -81,7 +81,7 @@ const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
         aria-label={menuLabel}
         title={menuLabel}
         class:list={[
-          "flex cursor-pointer list-none items-center border-l border-cream/25 bg-ink px-4 text-cream transition-colors duration-200 select-none hover:bg-ink-light [&::-webkit-details-marker]:hidden",
+          "flex cursor-pointer list-none items-center border-l border-white/25 bg-ink px-4 text-white transition-colors duration-200 select-none hover:bg-ink-light [&::-webkit-details-marker]:hidden",
           focusClasses,
         ]}
       >
@@ -99,7 +99,7 @@ const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
 
       <div
         class:list={[
-          "absolute left-1/2 z-20 w-[min(26rem,calc(100vw-3rem))] -translate-x-1/2 border border-quiet-border bg-cream p-5 text-left shadow-lg",
+          "absolute left-1/2 z-20 w-[min(26rem,calc(100vw-3rem))] -translate-x-1/2 border border-quiet-border bg-white p-5 text-left shadow-lg",
           placement === "below" ? "top-full mt-2" : "bottom-full mb-2",
         ]}
       >
@@ -136,7 +136,7 @@ const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
                         >
                           {option.label}
                         </a>
-                        <span class="flex shrink-0 items-center gap-1.5 bg-parchment py-0.5 pr-1 pl-2">
+                        <span class="flex shrink-0 items-center gap-1.5 bg-surface py-0.5 pr-1 pl-2">
                           <code class="font-mono text-xs text-ink select-all">{option.command}</code>
                           <button
                             type="button"

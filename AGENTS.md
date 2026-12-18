@@ -42,17 +42,17 @@ Do not add a period after the footer copyright notice.
 
 The site should feel quiet, editorial, and restrained. Avoid making it feel like a marketing SaaS landing page.
 
-Current palette:
+The whole site uses one neutral palette on a single white background, with no colored section backgrounds. Do not reintroduce the old brown and gold colors, or a dark palette: the Open Grimoire mark does not work light on dark.
 
-- White: `#FFFFFF`
-- Primary text and dark background: `#2D2725`
-- Secondary text and dark supporting color: `#483927`
-- Gold accent: `#DBA32F`
-- Quiet structural border exception: `#E6E2DF`
+Colors are tokens in `src/styles/global.css`:
 
-Use gold as an accent, not as body text on white. `#DBA32F` does not pass contrast for normal or large text on white.
-
-The quiet border color is allowed only for subtle structural lines, such as the navbar bottom border.
+- White: page background and text on dark buttons
+- `ink` `#17171F`: headings, primary text and buttons
+- `ink-light` `#6F6F7A`: secondary text
+- `accent` `#404048`: hero underline and focus outlines
+- `surface` `#F4F4F7`: small boxes, such as the install command
+- `quiet-border`: subtle structural lines only
+- `selection`: text selection highlight
 
 ## Typography and fonts
 
@@ -80,12 +80,10 @@ Keep reduced-motion handling for smooth scroll behavior.
 Current hero direction:
 
 - Uppercase headline.
-- Text is dark for accessibility.
-- `for open data` has a gold underline.
+- Text is dark and neutral.
+- `for open data` has a neutral dark underline.
 - The CTA is a quiet text link, not a filled button.
 - The hero uses `min-h-svh`, top padding for the fixed navbar, and a small upward visual offset.
-
-Avoid making the gold accent text on white.
 
 ## About section
 
@@ -105,14 +103,11 @@ The small divider line belongs between each value heading and its description, w
 
 Project data lives in `src/data/projects.ts`.
 
-Current order:
+Only projects that are usable today are listed, which for now is Ganbaru. Add others when they are ready.
 
-1. Ganbaru
-2. Finance Grimoire
-3. Labor Grimoire
-4. Datasmith
-5. Federated Guild
-6. Readsonance
+The section uses the same component as the Ganbaru features, `src/components/showcase.astro`: centered headline, description below, a quiet text link, and an optional full-width animation (`media`). Do not bring back cards, filled project buttons or side-by-side image areas.
+
+A project with its own landing page sets the optional `page` field (for example `/ganbaru/`); its link is then "Learn more" and its structured data `url` points to the page. Projects without a page link to GitHub instead.
 
 GitHub URLs should use the lowercase organization path:
 
@@ -120,29 +115,7 @@ GitHub URLs should use the lowercase organization path:
 https://github.com/opengrimoire/<repo>
 ```
 
-Project tags are not shown visually. They are used for structured data in `src/pages/index.astro`.
-
-Project entries include a required `logo` field. Project icons are imported WebP assets from `src/assets/logos` so Astro can optimize them:
-
-```ts
-import appLogo from "../assets/logos/app-name.webp";
-
-logo: {
-  src: appLogo,
-  alt: "App name icon",
-}
-```
-
-The project layout is designed for app screenshots. Use the optional `screenshot` field when screenshots are available:
-
-```ts
-screenshot: {
-  src: "/screenshots/app-name.png",
-  alt: "App name interface screenshot",
-}
-```
-
-A project with its own landing page sets the optional `page` field (for example `/ganbaru/`). Its card then shows a filled "Learn more" link to that page and a quiet "Source" link to GitHub, and its structured data `url` points to the page. Projects without a page keep the "View on GitHub" button.
+Project tags and logos are not shown visually. They are used for structured data in `src/pages/index.astro`. Logos are WebP assets imported from `src/assets/logos`. The logos of unlisted projects are kept there for when they are added.
 
 ## Project pages
 
@@ -152,8 +125,7 @@ Only Ganbaru has a page so far, at `src/pages/ganbaru/index.astro`.
 - The hero is centered and minimal: icon, name, tagline (no feature summary), and a download picker (`src/components/ganbaru/download-picker.astro`). The picker is a split button: one large download button for the visitor's system, detected in the browser, with a chevron on its right that opens every platform and format. A plain line below shows system, size and version. Without JavaScript the button links to the release page; on unknown or unsupported systems it opens the dropdown. Features follow, then a closing call to action with the same picker.
 - Download links are resolved at build time from the latest GitHub release (`src/lib/github-release.ts`), matching asset names by pattern. If the release cannot be read, links fall back to the releases page and the build logs a warning. Set `GITHUB_TOKEN` in the build environment to avoid GitHub's anonymous rate limit.
 - Features are stacked and centered, headline above description, with no numbers and never in columns. A feature can take an optional `media` field: a looping, silent onboarding animation (`.webm`, `.mp4`, and a `.webp` poster) stored in `public/ganbaru/tour/`. It spans the full width below the feature text, with its height capped so the headline, description and animation fit on screen together.
-- One white background with no colored section backgrounds. Buttons are square like the home page; do not copy the app's rounded button style.
-- The page uses `theme="ganbaru"` on the base layout. It remaps the shared color tokens to the Ganbaru app's light palette in `src/styles/global.css`, so the navbar, footer and fonts stay the same with different colors. Do not use a dark palette here: the Open Grimoire mark does not work light on dark.
+- Buttons are square like the home page; do not copy the app's rounded button style.
 - The navbar links point to home page sections (`/#about`, `/#projects`) on pages other than the home page.
 
 ## Logos and assets
@@ -192,6 +164,6 @@ Keep `public/llms.txt` in sync with visible site content. Any change to the hero
 
 Interactive elements should have visible keyboard focus states.
 
-Repeated project GitHub links should keep project-specific `aria-label` values.
+Project links should keep project-specific `aria-label` values.
 
 Do not hide visible keyword text for SEO. If metadata is needed, prefer structured data.

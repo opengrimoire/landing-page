@@ -6,27 +6,7 @@
  */
 
 import { findAsset, type LatestRelease } from "../lib/github-release";
-
-/**
- * A looping, silent onboarding animation shown below a feature. Files live in `public/ganbaru/tour/`; paths are
- * site-relative, such as `/ganbaru/tour/calendar.webm`. The poster is shown while loading and instead of the video
- * when the visitor prefers reduced motion.
- */
-export interface FeatureMedia {
-  webm: string;
-  mp4: string;
-  poster: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-export interface GanbaruFeature {
-  id: string;
-  headline: string;
-  body: string;
-  media?: FeatureMedia;
-}
+import type { ShowcaseItem } from "./showcase";
 
 /** An installer file from the latest release. `pattern` matches the release asset name. */
 export interface FileDownloadOption {
@@ -155,7 +135,8 @@ export function resolveGanbaruDownloads(release: LatestRelease | undefined): Res
   });
 }
 
-export const ganbaruFeatures: GanbaruFeature[] = [
+/** Animations (`media`) live in `public/ganbaru/tour/`. */
+export const ganbaruFeatures: ShowcaseItem[] = [
   {
     id: "calendar",
     headline: "Calendar-driven pomodoro",

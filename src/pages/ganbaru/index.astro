@@ -5,7 +5,7 @@ import Navbar from "../../components/navbar.astro";
 import Footer from "../../components/footer.astro";
 import Hero from "../../components/ganbaru/hero.astro";
 import ClosingCta from "../../components/ganbaru/closing-cta.astro";
-import Features from "../../components/ganbaru/features.astro";
+import Showcase from "../../components/showcase.astro";
 import ganbaruLogo from "../../assets/logos/ganbaru.webp";
 import { ganbaru, ganbaruDownloads, ganbaruFeatures, platformTitle, resolveGanbaruDownloads } from "../../data/ganbaru";
 import { fetchLatestRelease } from "../../lib/github-release";
@@ -44,11 +44,11 @@ const structuredData = [
 ];
 ---
 
-<Base title={title} description={description} extraStructuredData={structuredData} theme="ganbaru">
+<Base title={title} description={description} extraStructuredData={structuredData}>
   <Navbar />
   <main>
     <Hero platforms={platforms} release={release} />
-    <Features />
+    <Showcase id="features" title="Features" items={ganbaruFeatures} />
     <ClosingCta platforms={platforms} release={release} />
   </main>
   <Footer />

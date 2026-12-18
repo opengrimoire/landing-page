@@ -17,7 +17,7 @@ const projectStructuredData = projects.map((project) => ({
   name: project.name,
   description: project.description,
   keywords: project.tags.join(", "),
-  image: new URL(project.logo.src.src, Astro.site).href,
+  image: new URL(project.logo.src, Astro.site).href,
   codeRepository: project.github,
   offers: {
     "@type": "Offer",

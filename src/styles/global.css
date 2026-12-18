@@ -47,39 +47,14 @@
 }
 
 @theme {
-  --color-cream: #ffffff;
-  --color-cream-dark: #2d2725;
-  --color-parchment: #483927;
-  --color-ink: #2d2725;
-  --color-ink-light: #483927;
-  --color-ink-faint: #483927;
-  --color-amber: #dba32f;
-  --color-amber-light: #483927;
-  --color-amber-muted: #dba32f;
-  --color-warm-border: #dba32f;
-  --color-quiet-border: #e6e2df;
-  --font-display: "Cormorant Garamond", "Georgia", serif;
-  --font-body: "Source Serif 4", "Georgia", serif;
-}
-
-/*
- * Ganbaru pages use the Ganbaru app's light palette on a single white background. The shared color tokens are
- * remapped, so the navbar, footer and other shared components switch with no per-component changes.
- */
-[data-theme="ganbaru"] {
-  --color-cream: #ffffff;
-  --color-cream-dark: #ffffff;
-  --color-parchment: #f4f4f7;
+  --color-surface: #f4f4f7;
   --color-ink: #17171f;
   --color-ink-light: #6f6f7a;
-  --color-ink-faint: #6f6f7a;
-  --color-amber: #404048;
+  --color-accent: #404048;
+  --color-selection: rgb(37 99 235 / 0.28);
   --color-quiet-border: rgb(0 0 20 / 0.1);
-}
-
-[data-theme="ganbaru"] ::selection {
-  background-color: rgb(37 99 235 / 0.28);
-  color: #17171f;
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Source Serif 4", "Georgia", serif;
 }
 
 html {
@@ -89,13 +64,13 @@ html {
 body {
   font-family: var(--font-body);
   color: var(--color-ink);
-  background-color: var(--color-cream);
+  background-color: var(--color-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: var(--color-amber);
+  background-color: var(--color-selection);
   color: var(--color-ink);
 }
 
