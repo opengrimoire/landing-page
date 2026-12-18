@@ -117,6 +117,8 @@ GitHub URLs should use the lowercase organization path:
 https://github.com/opengrimoire/<repo>
 ```
 
+The Ganbaru logo (`src/assets/logos/ganbaru.webp`) is a lossless copy of `apps/client/src-tauri/icons/sources/app-icon.png` in the Ganbaru repository.
+
 Project tags and logos are not shown visually. They are used for structured data in `src/pages/index.astro`. Logos are WebP assets imported from `src/assets/logos`. The logos of unlisted projects are kept there for when they are added.
 
 ## Project pages
