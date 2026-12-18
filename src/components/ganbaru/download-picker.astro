@@ -125,6 +125,11 @@ const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
                           {metaLine(option.detail, formatSize(option.size))}
                         </span>
                       </li>
+                    ) : option.kind === "upcoming" ? (
+                      <li class="flex items-baseline justify-between gap-4">
+                        <span class="text-ink">{option.label}</span>
+                        <span class="shrink-0 text-ink-light">{option.status}</span>
+                      </li>
                     ) : (
                       <li class="flex items-center justify-between gap-4">
                         <a

@@ -125,10 +125,10 @@ Project tags and logos are not shown visually. They are used for structured data
 
 Only Ganbaru has a page so far, at `src/pages/ganbaru/index.astro`.
 
-- Content lives in `src/data/ganbaru.ts`. Feature texts follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in tour order. Keep them in sync with the app.
+- Content lives in `src/data/ganbaru.ts`. Feature headlines follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in tour order. Keep them in sync with the app.
 - The hero is centered and minimal: icon, name, tagline (no feature summary), and a download picker (`src/components/ganbaru/download-picker.astro`). The picker is a split button: one large download button for the visitor's system, detected in the browser, with a chevron on its right that opens every platform and format. A plain line below shows system, size and version. Without JavaScript the button links to the release page; on unknown or unsupported systems it opens the dropdown. Features follow, then a closing call to action with the same picker.
 - Download links are resolved at build time from the latest GitHub release (`src/lib/github-release.ts`), matching asset names by pattern. If the release cannot be read, links fall back to the releases page and the build logs a warning. Set `GITHUB_TOKEN` in the build environment to avoid GitHub's anonymous rate limit.
-- Features are stacked and centered, headline above description, with no numbers and never in columns. A feature can take an optional `media` field: a looping, silent onboarding animation (`.webm`, `.mp4`, and a `.webp` poster) stored in `public/ganbaru/tour/`. It spans the full width below the feature text, with its height capped so the headline, description and animation fit on screen together.
+- Features are stacked and centered, headline only except for the last one ("Free and open source"), which has a description, with no numbers and never in columns. A feature can take an optional `media` field: a looping, silent onboarding animation (`.webm`, `.mp4`, and a `.webp` poster) stored in `public/ganbaru/tour/`. It spans the full width below the feature text, with its height capped so the text and animation fit on screen together.
 - Buttons are square like the home page; do not copy the app's rounded button style.
 - The navbar links point to home page sections (`/#about`, `/#projects`) on pages other than the home page.
 

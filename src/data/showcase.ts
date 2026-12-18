@@ -23,7 +23,7 @@ export interface ShowcaseLink {
 export interface ShowcaseItem {
   id: string;
   headline: string;
-  body: string;
+  body?: string;
   link?: ShowcaseLink;
   media?: ShowcaseMedia;
 }

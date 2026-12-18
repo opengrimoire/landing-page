@@ -1,7 +1,7 @@
 /**
  * Content of the Ganbaru landing page at `/ganbaru/`.
  *
- * Feature texts follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in the same order.
+ * Only the last feature has a description. Feature headlines follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in the same order.
  * Keep them in sync when the tour changes, and keep `public/llms.txt` in sync with this file.
  */
 
@@ -26,7 +26,14 @@ export interface CommandDownloadOption {
   href: string;
 }
 
-export type DownloadOption = FileDownloadOption | CommandDownloadOption;
+/** A store or channel without a listing yet, shown with its status and no link. */
+export interface UpcomingDownloadOption {
+  kind: "upcoming";
+  label: string;
+  status: string;
+}
+
+export type DownloadOption = FileDownloadOption | CommandDownloadOption | UpcomingDownloadOption;
 
 /** Systems with a Ganbaru build. The download button detects them from the visitor's browser. */
 export type DownloadPlatformId = "windows" | "linux" | "android";
@@ -56,7 +63,7 @@ export const ganbaru = {
   tagline: "Anti-procrastination and anti-burnout workspace.",
   summary:
     "Calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.",
-  promise: "Free, local and open source. No account, ads or telemetry.",
+  promise: "Free, local and open source. No account, subscription, ads or telemetry.",
   unavailable: "macOS and iOS are not available yet.",
 } as const;
 
@@ -89,7 +96,11 @@ export const ganbaruDownloads: DownloadPlatform[] = [
     id: "android",
     name: "Android",
     versions: "10 and later",
-    options: [{ kind: "file", label: "APK", detail: ".apk", pattern: /_android_universal\.apk$/ }],
+    options: [
+      { kind: "file", label: "APK", detail: ".apk", pattern: /_android_universal\.apk$/ },
+      { kind: "upcoming", label: "Google Play Store", status: "Coming soon" },
+      { kind: "upcoming", label: "F-Droid", status: "Coming soon" },
+    ],
   },
 ];
 
@@ -109,7 +120,7 @@ export interface ResolvedFileOption extends FileDownloadOption {
   size?: number;
 }
 
-export type ResolvedDownloadOption = ResolvedFileOption | CommandDownloadOption;
+export type ResolvedDownloadOption = ResolvedFileOption | Exclude<DownloadOption, FileDownloadOption>;
 
 export interface ResolvedDownloadPlatform extends Omit<DownloadPlatform, "options"> {
   options: [ResolvedFileOption, ...ResolvedDownloadOption[]];
@@ -121,7 +132,7 @@ function resolveFile(option: FileDownloadOption, release: LatestRelease | undefi
   return { ...option, href: asset?.url ?? ganbaru.releasesUrl, size: asset?.size };
 }
 
-/** Resolves every installer link of every platform against `release`. Commands are kept as they are. */
+/** Resolves every installer link of every platform against `release`. Other options are kept as they are. */
 export function resolveGanbaruDownloads(release: LatestRelease | undefined): ResolvedDownloadPlatform[] {
   return ganbaruDownloads.map((platform) => {
     const [primary, ...others] = platform.options;
@@ -140,56 +151,46 @@ export const ganbaruFeatures: ShowcaseItem[] = [
   {
     id: "calendar",
     headline: "Calendar-driven pomodoro",
-    body: "Plan your day as usual and the pomodoro will run by itself.",
   },
   {
     id: "blocking",
     headline: "No distractions while you work",
-    body: "The sites and apps you pick stay closed while the pomodoro runs, and reopen when it ends.",
   },
   {
     id: "limits",
     headline: "Shared limits on every device",
-    body: "Set a daily or weekly limit for the sites and apps you pick, shared by all your devices.",
   },
   {
     id: "music",
     headline: "Your playlists start automatically",
-    body: "Mix YouTube and local music in your playlists, and they'll play as soon as a work session or break begins.",
   },
   {
     id: "tasks",
     headline: "Organize your work in projects",
-    body: "Split a big goal into small tasks and follow each one from start to finish.",
   },
   {
     id: "projects",
     headline: "Set up once, use every day",
-    body: "Set a project's default pomodoro and playlists, and its events will use them automatically.",
   },
   {
     id: "notes",
     headline: "Notes for each project",
-    body: "Format your pages with Markdown or slash commands.",
   },
   {
     id: "quick-notes",
     headline: "Write it down before it slips away",
-    body: "Jot down quick notes in seconds and sort them with tags you can filter by.",
   },
   {
     id: "chat",
     headline: "Bring in AI only when you want it",
-    body: "Chat with AI agents like Claude, Codex, or Cursor that work right inside your project's folder.",
   },
   {
     id: "agents",
     headline: "Use the AI agents you already have",
-    body: "Ganbaru works with the AI agents on your computer, using your own accounts.",
   },
   {
     id: "about",
     headline: "Free and open source",
-    body: "Your data stays on your devices and syncs directly between them, with no account, ads, or telemetry. App and code are yours forever.",
+    body: "Your data stays on your devices and syncs directly between them, with no account, subscription, ads, or telemetry. App and code are yours forever.",
   },
 ];
