@@ -6,7 +6,7 @@ Open Grimoire builds a decentralized ecosystem to accelerate the adoption of ope
 
 Official site: https://opengrimoire.org
 GitHub organization: https://github.com/opengrimoire
-X profile: https://x.com/OpenGrimoire
+X profile: https://x.com/opengrimoire
 Sitemap: https://opengrimoire.org/sitemap-index.xml
 
 ## Mission

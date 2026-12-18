@@ -27,7 +27,7 @@ Keep these exact external identities:
 
 - Domain: `https://opengrimoire.org`
 - GitHub organization URL: `https://github.com/opengrimoire`
-- X profile URL: `https://x.com/OpenGrimoire`
+- X profile URL: `https://x.com/opengrimoire`
 - Twitter creator metadata: `@OpenGrimoire`
 
 Footer copyright should use the current build year:
