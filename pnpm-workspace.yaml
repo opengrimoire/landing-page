@@ -4,3 +4,10 @@ allowBuilds:
   esbuild: false
   sharp: false
   workerd: false
+
+# svgo (used by Astro) still asks for older versions with known vulnerabilities. Remove these overrides once svgo
+# updates them itself.
+overrides:
+  svgo>css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.0
