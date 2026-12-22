@@ -37,3 +37,7 @@ The site has no public address until these steps are done:
 2. In Cloudflare, redirect `www.opengrimoire.org` to `opengrimoire.org` and turn on "Always Use HTTPS".
 3. Create a deploy hook for `main` and call it after each Ganbaru release, because download links are resolved at build time.
 4. Submit `https://opengrimoire.org/sitemap-index.xml` to Google Search Console.
+
+## License
+
+The code is under the [MIT License](LICENSE). The fonts in `public/fonts` are under the SIL Open Font License 1.1; each font's license text is next to its files.

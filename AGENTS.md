@@ -56,7 +56,7 @@ Colors are tokens in `src/styles/global.css`:
 
 ## Typography and fonts
 
-Fonts are self-hosted in `public/fonts`.
+Fonts are self-hosted in `public/fonts`. Keep each font's license text (`*-license.txt`) next to its files, as the SIL Open Font License requires.
 
 Do not reintroduce Google Fonts runtime loading in the HTML. The goal is to reduce visible font swapping.
 
