@@ -147,7 +147,7 @@ Some SVG logos are temporary placeholders and may still use old off-palette colo
 
 Favicons and app icons are derived from the mark in `public/logos/opengrimoire.svg`:
 
-All icons use the dark mark (`#2D2725`) on a white (`#FFFFFF`) tile, the same in light and dark themes. Do not use a white version of the mark; its fine details do not hold up.
+All icons use the dark mark (`#17171F`, the `ink` color) on a white (`#FFFFFF`) tile, the same in light and dark themes. Do not use a white version of the mark; its fine details do not hold up.
 
 - `public/icon.svg`: rounded white tile, favicon for modern browsers.
 - `public/favicon.ico`: 16, 32, and 48 px version of the same rounded tile, fallback for browsers without SVG favicon support.
