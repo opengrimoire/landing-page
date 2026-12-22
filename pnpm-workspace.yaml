@@ -1,0 +1,6 @@
+# pnpm fails the install while a dependency's build script has no decision, which would also break Cloudflare builds.
+# These packages ship prebuilt binaries and work without their scripts, so the scripts stay blocked.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  workerd: false

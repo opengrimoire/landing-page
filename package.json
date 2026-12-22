@@ -1,6 +1,7 @@
 {
   "name": "opengrimoire-landing",
   "type": "module",
+  "packageManager": "pnpm@12.10.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -14,6 +15,7 @@
     "@tailwindcss/vite": "^4.1.3",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.1.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "wrangler": "^4.176.2"
   }
 }

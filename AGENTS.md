@@ -132,6 +132,15 @@ Only Ganbaru has a page so far, at `src/pages/ganbaru/index.astro`.
 - Buttons are square like the home page; do not copy the app's rounded button style.
 - The navbar links point to home page sections (`/#about`, `/#projects`) on pages other than the home page.
 
+## Deployment
+
+The site is hosted on Cloudflare Workers as static assets, without an Astro adapter or Worker script. Steps are in `README.md`.
+
+- It is not public yet. Do not enable `routes`, `workers_dev` or `preview_urls` in `wrangler.jsonc` unless the user asks to launch.
+- Security and cache headers live in `public/_headers`. The Content-Security-Policy only allows files from the site itself: no inline scripts, `style` attributes or external resources. Update it if a change needs more.
+- Build scripts of dependencies stay blocked in `pnpm-workspace.yaml`. A new dependency with a build script needs a decision there, or the Cloudflare build fails.
+- `src/pages/.well-known/security.txt.ts` generates `security.txt` with an expiry date one year after each build.
+
 ## Logos and assets
 
 Some SVG logos are temporary placeholders and may still use old off-palette colors. Do not redesign them unless the user provides replacement logos or explicitly asks.
