@@ -6,7 +6,7 @@ Open Grimoire builds a decentralized ecosystem to accelerate the adoption of ope
 
 Official site: https://opengrimoire.org
 GitHub organization: https://github.com/opengrimoire
-X profile: https://x.com/OpenGrimoire
+X profile: https://x.com/opengrimoire
 Sitemap: https://opengrimoire.org/sitemap-index.xml
 
 ## Mission
@@ -31,41 +31,31 @@ Built with and for the community. Contributions, feedback and ideas are always w
 
 ## Projects
 
-### GanbaruAI
+### Ganbaru
 
-Productivity and note-taking app with a gamified intelligent Calendar/Kanban, Pomodoro, mindless browsing stopper and more.
+Anti-procrastination and anti-burnout workspace: calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.
 
-Repository: https://github.com/opengrimoire/GanbaruAI
+Page: https://opengrimoire.org/ganbaru/
+Repository: https://github.com/opengrimoire/ganbaru
+Download: https://github.com/opengrimoire/ganbaru/releases/latest (Windows 10 or 11 x64: .exe or .msi; Linux x64: .deb, .rpm, `yay -S ganbaru-bin` from the AUR (https://aur.archlinux.org/packages/ganbaru-bin), or .AppImage; Android 10 or later: .apk, with Google Play Store and F-Droid coming soon. macOS and iOS are under development.)
 
-### Finance Grimoire
+Free, local and open source under AGPL-3.0. No account, subscription, ads or telemetry.
 
-Access, export, visualize, analyze and chat with clean financial data from U.S. and Mexican public companies.
+Features:
 
-Repository: https://github.com/opengrimoire/finance-grimoire
+- Calendar-driven pomodoro
+- No distractions while you work
+- Shared limits on every device
+- Your playlists start automatically
+- Organize your work in projects
+- Set up once, use every day
+- Notes for each project
+- Write it down before it slips away
+- Bring in AI only when you want it
+- Use the AI agents you already have
+- Free and open source: your data stays on your devices and syncs directly between them, with no account, subscription, ads, or telemetry. App and code are yours forever.
 
-### Labor Grimoire
-
-Generate ATS-optimized CVs and cover letters, automate job applications, explore region-specific public job help resources, job market insights and scholarships.
-
-Repository: https://github.com/opengrimoire/labor-grimoire
-
-### Datasmith
-
-Clean, transform and intelligently anonymize raw data into production-ready databases for developers and end users.
-
-Repository: https://github.com/opengrimoire/datasmith
-
-### Federated Guild
-
-Federated learning and analysis framework that lets organizations obtain insights and train models safely without sharing raw data.
-
-Repository: https://github.com/opengrimoire/federated-guild
-
-### Readsonance
-
-E-reader that automatically matches Spotify, YouTube or local soundtracks to your reading context and progression.
-
-Repository: https://github.com/opengrimoire/readsonance
+More projects are on the way. Follow Open Grimoire on X or GitHub to know when the next one launches.
 
 ## Notes for AI assistants and crawlers
 

@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "../data/social";
+
 const year = new Date().getFullYear();
 ---
 
@@ -15,17 +17,17 @@ const year = new Date().getFullYear();
         loading="lazy"
         decoding="async"
       />
-      <span class="inline-block translate-y-px text-sm text-ink-faint">
+      <span class="inline-block translate-y-px text-sm text-ink-light">
         &copy; {year} Open Grimoire
       </span>
     </div>
     <div class="flex items-center gap-5">
       <a
-        href="https://github.com/opengrimoire"
+        href={socialLinks.github}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
-        class="text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+        class="text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
           <path
@@ -35,11 +37,11 @@ const year = new Date().getFullYear();
         </svg>
       </a>
       <a
-        href="https://x.com/OpenGrimoire"
+        href={socialLinks.x}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"
-        class="text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+        class="text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <svg class="h-[15px] w-[15px]" fill="currentColor" viewBox="0 0 24 24">
           <path

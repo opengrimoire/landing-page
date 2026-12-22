@@ -1,4 +1,6 @@
 ---
+import { socialLinks } from "../data/social";
+
 interface JsonLdObject {
   [key: string]: unknown;
 }
@@ -7,9 +9,11 @@ interface Props {
   title: string;
   description: string;
   extraStructuredData?: JsonLdObject[];
+  /** Keeps the page out of search engines and omits its canonical URL. */
+  noindex?: boolean;
 }
 
-const { title, description, extraStructuredData = [] } = Astro.props;
+const { title, description, extraStructuredData = [], noindex = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const organizationLogoUrl = new URL("/logos/opengrimoire.svg", Astro.site).href;
 const socialImageUrl = new URL("/og/open-grimoire.png", Astro.site).href;
@@ -24,8 +28,8 @@ const structuredData = {
       url: "https://opengrimoire.org",
       logo: organizationLogoUrl,
       sameAs: [
-        "https://github.com/opengrimoire",
-        "https://x.com/OpenGrimoire",
+        socialLinks.github,
+        socialLinks.x,
       ],
       description,
     },
@@ -46,8 +50,11 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/logos/opengrimoire.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
 
     <title>{title}</title>
     <meta name="description" content={description} />

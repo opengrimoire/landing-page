@@ -1,0 +1,25 @@
+---
+/**
+ * Closing call to action after the features, with the same download picker as the hero.
+ */
+import { ganbaru, type ResolvedDownloadPlatform } from "../../data/ganbaru";
+import type { LatestRelease } from "../../lib/github-release";
+import DownloadPicker from "./download-picker.astro";
+
+interface Props {
+  platforms: ResolvedDownloadPlatform[];
+  release: LatestRelease | undefined;
+}
+
+const { platforms, release } = Astro.props;
+---
+
+<section class="border-t border-quiet-border py-20 text-center sm:py-24">
+  <div class="mx-auto max-w-2xl px-6">
+    <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Try {ganbaru.name}</h2>
+    <p class="mt-3 text-base text-ink-light">{ganbaru.promise}</p>
+    <div class="mt-8">
+      <DownloadPicker platforms={platforms} release={release} placement="above" />
+    </div>
+  </div>
+</section>

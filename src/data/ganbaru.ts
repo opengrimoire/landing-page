@@ -1,0 +1,196 @@
+/**
+ * Content of the Ganbaru landing page at `/ganbaru/`.
+ *
+ * Only the last feature has a description. Feature headlines follow the app's first-run tour (`vaultSetup` messages in the Ganbaru repository), in the same order.
+ * Keep them in sync when the tour changes, and keep `public/llms.txt` in sync with this file.
+ */
+
+import { findAsset, type LatestRelease } from "../lib/github-release";
+import type { ShowcaseItem } from "./showcase";
+
+/** An installer file from the latest release. `pattern` matches the release asset name. */
+export interface FileDownloadOption {
+  kind: "file";
+  label: string;
+  /** File extension, such as `.deb`. */
+  detail: string;
+  pattern: RegExp;
+}
+
+/** An install through a package manager, shown as a copyable command. */
+export interface CommandDownloadOption {
+  kind: "command";
+  label: string;
+  command: string;
+  /** The package's page, linked from the label. */
+  href: string;
+}
+
+/** A store or channel without a listing yet, shown with its status and no link. */
+export interface UpcomingDownloadOption {
+  kind: "upcoming";
+  label: string;
+  status: string;
+}
+
+export type DownloadOption = FileDownloadOption | CommandDownloadOption | UpcomingDownloadOption;
+
+/** Systems with a Ganbaru build. The download button detects them from the visitor's browser. */
+export type DownloadPlatformId = "windows" | "linux" | "android";
+
+export interface DownloadPlatform {
+  id: DownloadPlatformId;
+  name: string;
+  /** Supported system versions, shown in parentheses after the name, such as `10 and 11`. */
+  versions?: string;
+  /** The first option is a file and is what the main download button offers for this system. */
+  options: [FileDownloadOption, ...DownloadOption[]];
+}
+
+/** A platform's name with its supported versions, such as `Windows (10 and 11)`. */
+export function platformTitle(platform: Pick<DownloadPlatform, "name" | "versions">): string {
+  return platform.versions ? `${platform.name} (${platform.versions})` : platform.name;
+}
+
+export const ganbaru = {
+  name: "Ganbaru",
+  repository: "opengrimoire/ganbaru",
+  githubUrl: "https://github.com/opengrimoire/ganbaru",
+  releasesUrl: "https://github.com/opengrimoire/ganbaru/releases/latest",
+  /** Prefix of the app's release tags, such as `app-v0.1.13`. */
+  releaseTagPrefix: "app-v",
+  license: "AGPL-3.0",
+  tagline: "Anti-procrastination and anti-burnout workspace.",
+  summary:
+    "Calendar-driven pomodoro, distraction blocker, project manager, notes, chat and cloud-free sync.",
+  promise: "Free, local and open source. No account, subscription, ads or telemetry.",
+  unavailable: "macOS and iOS are not available yet.",
+} as const;
+
+export const ganbaruDownloads: DownloadPlatform[] = [
+  {
+    id: "windows",
+    name: "Windows",
+    versions: "10 and 11",
+    options: [
+      { kind: "file", label: "Installer", detail: ".exe", pattern: /_x64-setup\.exe$/ },
+      { kind: "file", label: "MSI package", detail: ".msi", pattern: /_x64_[^/]*\.msi$/ },
+    ],
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    options: [
+      { kind: "file", label: "Ubuntu, Debian, Mint", detail: ".deb", pattern: /_amd64\.deb$/ },
+      { kind: "file", label: "Fedora, RHEL, openSUSE", detail: ".rpm", pattern: /\.x86_64\.rpm$/ },
+      {
+        kind: "command",
+        label: "Arch-based distributions",
+        command: "yay -S ganbaru-bin",
+        href: "https://aur.archlinux.org/packages/ganbaru-bin",
+      },
+      { kind: "file", label: "Other distributions", detail: ".AppImage", pattern: /_amd64\.AppImage$/ },
+    ],
+  },
+  {
+    id: "android",
+    name: "Android",
+    versions: "10 and later",
+    options: [
+      { kind: "file", label: "APK", detail: ".apk", pattern: /_android_universal\.apk$/ },
+      { kind: "upcoming", label: "Google Play Store", status: "Coming soon" },
+      { kind: "upcoming", label: "F-Droid", status: "Coming soon" },
+    ],
+  },
+];
+
+/** Systems without a build yet, listed with their status in the download menu. */
+export const ganbaruUpcoming = { name: "macOS and iOS", status: "Under development" } as const;
+
+/**
+ * Systems the download button can detect but that have no build yet. The button shows `ganbaru.unavailable`
+ * for them instead of a download.
+ */
+export const ganbaruUnavailablePlatforms = ["macos", "ios"] as const;
+
+/** An installer file with its resolved link. */
+export interface ResolvedFileOption extends FileDownloadOption {
+  href: string;
+  /** File size in bytes, when the release could be read. */
+  size?: number;
+}
+
+export type ResolvedDownloadOption = ResolvedFileOption | Exclude<DownloadOption, FileDownloadOption>;
+
+export interface ResolvedDownloadPlatform extends Omit<DownloadPlatform, "options"> {
+  options: [ResolvedFileOption, ...ResolvedDownloadOption[]];
+}
+
+/** Links an installer to its file in `release`, or to the releases page when the release or the file is missing. */
+function resolveFile(option: FileDownloadOption, release: LatestRelease | undefined): ResolvedFileOption {
+  const asset = findAsset(release, option.pattern);
+  return { ...option, href: asset?.url ?? ganbaru.releasesUrl, size: asset?.size };
+}
+
+/** Resolves every installer link of every platform against `release`. Other options are kept as they are. */
+export function resolveGanbaruDownloads(release: LatestRelease | undefined): ResolvedDownloadPlatform[] {
+  return ganbaruDownloads.map((platform) => {
+    const [primary, ...others] = platform.options;
+    return {
+      ...platform,
+      options: [
+        resolveFile(primary, release),
+        ...others.map((option) => (option.kind === "file" ? resolveFile(option, release) : option)),
+      ],
+    };
+  });
+}
+
+/** Animations (`media`) live in `public/ganbaru/tour/`. */
+export const ganbaruFeatures: ShowcaseItem[] = [
+  {
+    id: "calendar",
+    headline: "Calendar-driven pomodoro",
+  },
+  {
+    id: "blocking",
+    headline: "No distractions while you work",
+  },
+  {
+    id: "limits",
+    headline: "Shared limits on every device",
+  },
+  {
+    id: "music",
+    headline: "Your playlists start automatically",
+  },
+  {
+    id: "tasks",
+    headline: "Organize your work in projects",
+  },
+  {
+    id: "projects",
+    headline: "Set up once, use every day",
+  },
+  {
+    id: "notes",
+    headline: "Notes for each project",
+  },
+  {
+    id: "quick-notes",
+    headline: "Write it down before it slips away",
+  },
+  {
+    id: "chat",
+    headline: "Bring in AI only when you want it",
+  },
+  {
+    id: "agents",
+    headline: "Use the AI agents you already have",
+  },
+  {
+    id: "about",
+    headline: "Free and open source",
+    body: "Your data stays on your devices and syncs directly between them, with no account, subscription, ads, or telemetry. App and code are yours forever.",
+  },
+];

@@ -1,15 +1,24 @@
 ---
+import { socialLinks } from "../data/social";
+
+/**
+ * Site header. On the home page, section links are same-page hashes that the layout scrolls to; other pages link back
+ * to those sections on the home page.
+ */
+const onHome = Astro.url.pathname === "/";
+const sectionHref = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
+  { label: "About", href: sectionHref("about") },
+  { label: "Projects", href: sectionHref("projects") },
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 h-16 bg-cream">
+<header class="fixed top-0 left-0 right-0 z-50 h-16 bg-white">
   <nav class="mx-auto flex h-full max-w-5xl items-center justify-between px-6">
     <a
       href="/"
-      class="group flex h-8 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+      class="group flex h-8 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       aria-label="Home"
     >
       <img
@@ -30,7 +39,7 @@ const links = [
         links.map((link) => (
           <a
             href={link.href}
-            class="inline-flex h-8 translate-y-0.5 items-center font-body text-sm leading-none text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+            class="inline-flex h-8 translate-y-0.5 items-center font-body text-sm leading-none text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             {link.label}
           </a>
@@ -38,11 +47,11 @@ const links = [
       }
       <div class="flex items-center gap-4">
         <a
-          href="https://github.com/opengrimoire"
+          href={socialLinks.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="inline-flex h-8 w-8 translate-y-px items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+          class="inline-flex h-8 w-8 translate-y-px items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <svg
             class="h-[18px] w-[18px]"
@@ -57,11 +66,11 @@ const links = [
           </svg>
         </a>
         <a
-          href="https://x.com/OpenGrimoire"
+          href={socialLinks.x}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="X (Twitter)"
-          class="inline-flex h-8 w-8 translate-y-px items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+          class="inline-flex h-8 w-8 translate-y-px items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <svg
             class="h-[15px] w-[15px]"
@@ -79,7 +88,7 @@ const links = [
 
     <button
       id="mobile-menu-btn"
-      class="flex items-center md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+      class="flex items-center md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       type="button"
       aria-label="Toggle menu"
       aria-expanded="false"
@@ -101,13 +110,13 @@ const links = [
 
   <div
     id="mobile-menu"
-    class="hidden bg-cream px-6 pb-5 md:hidden"
+    class="hidden bg-white px-6 pb-5 md:hidden"
   >
     {
       links.map((link) => (
         <a
           href={link.href}
-          class="mobile-menu-link block py-3 text-sm text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+          class="mobile-menu-link block py-3 text-sm text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           {link.label}
         </a>
@@ -115,11 +124,11 @@ const links = [
     }
     <div class="mt-3 flex items-center gap-4 pt-4">
       <a
-        href="https://github.com/opengrimoire"
+        href={socialLinks.github}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
-        class="text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+        class="text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <svg class="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
           <path
@@ -129,11 +138,11 @@ const links = [
         </svg>
       </a>
       <a
-        href="https://x.com/OpenGrimoire"
+        href={socialLinks.x}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="X (Twitter)"
-        class="text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber"
+        class="text-ink-light transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <svg class="h-[15px] w-[15px]" fill="currentColor" viewBox="0 0 24 24">
           <path

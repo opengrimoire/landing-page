@@ -1,0 +1,293 @@
+---
+/**
+ * Download area built as a split button: the installer for the visitor's system, with a chevron on its right that
+ * opens every other platform and format. A short line below shows the system, file size and version.
+ *
+ * Every system's button is rendered hidden and a small script shows the one matching the browser. Without JavaScript
+ * the generic button links to the release page; with JavaScript on an unknown or unsupported system it opens the
+ * dropdown instead. Several pickers can share a page.
+ */
+import {
+  ganbaru,
+  ganbaruUnavailablePlatforms,
+  ganbaruUpcoming,
+  platformTitle,
+  type ResolvedDownloadPlatform,
+} from "../../data/ganbaru";
+import type { LatestRelease } from "../../lib/github-release";
+
+interface Props {
+  platforms: ResolvedDownloadPlatform[];
+  release: LatestRelease | undefined;
+  /** Whether the dropdown opens below or above the button; use "above" near the end of the page. */
+  placement?: "below" | "above";
+}
+
+const { platforms, release, placement = "below" } = Astro.props;
+
+const sizeFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+
+/** Formats a byte count as megabytes, such as `95 MB`. */
+function formatSize(bytes: number | undefined): string | undefined {
+  return bytes === undefined ? undefined : `${sizeFormat.format(bytes / 1_000_000)} MB`;
+}
+
+/** Joins the parts of a details line with a middle dot, skipping missing parts. */
+function metaLine(...parts: (string | undefined)[]): string {
+  return parts.filter((part): part is string => Boolean(part)).join(" · ");
+}
+
+const version = release ? `v${release.version}` : undefined;
+const releasePage = release?.pageUrl ?? ganbaru.releasesUrl;
+const menuLabel = "Other platforms and formats";
+
+const focusClasses =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+const buttonClasses = `inline-flex items-center gap-3 bg-ink px-8 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:bg-ink-light ${focusClasses}`;
+const linkClasses = `text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink ${focusClasses}`;
+const downloadIcon = "M12 3v13.5m0 0 5.25-5.25M12 16.5l-5.25-5.25M4.5 20.25h15";
+---
+
+<div data-download-picker class="flex flex-col items-center">
+  <div class="relative inline-flex items-stretch">
+    <a href={releasePage} data-download-fallback class={buttonClasses}>
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d={downloadIcon} />
+      </svg>
+      Download {ganbaru.name}
+    </a>
+    {
+      platforms.map((platform) => {
+        const option = platform.options[0];
+        return (
+          <a
+            href={option.href}
+            data-download-os={platform.id}
+            hidden
+            aria-label={`Download ${ganbaru.name} for ${platform.name} (${option.detail})`}
+            class={buttonClasses}
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d={downloadIcon} />
+            </svg>
+            Download {ganbaru.name}
+          </a>
+        );
+      })
+    }
+
+    <details data-download-menu class="group flex">
+      <summary
+        aria-label={menuLabel}
+        title={menuLabel}
+        class:list={[
+          "flex cursor-pointer list-none items-center border-l border-white/25 bg-ink px-4 text-white transition-colors duration-200 select-none hover:bg-ink-light [&::-webkit-details-marker]:hidden",
+          focusClasses,
+        ]}
+      >
+        <svg
+          class="h-5 w-5 transition-transform duration-200 group-open:rotate-180"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </summary>
+
+      <div
+        class:list={[
+          "absolute left-1/2 z-20 w-[min(26rem,calc(100vw-3rem))] -translate-x-1/2 border border-quiet-border bg-white p-5 text-left shadow-lg",
+          placement === "below" ? "top-full mt-2" : "bottom-full mb-2",
+        ]}
+      >
+        <ul class="divide-y divide-quiet-border">
+          {
+            platforms.map((platform) => (
+              <li class="py-3 first:pt-0">
+                <p class="text-sm font-semibold text-ink">
+                  {platformTitle(platform)}
+                </p>
+                <ul class="mt-1.5 space-y-1.5 text-sm">
+                  {platform.options.map((option) =>
+                    option.kind === "file" ? (
+                      <li class="flex items-baseline justify-between gap-4">
+                        <a
+                          href={option.href}
+                          aria-label={`Download ${ganbaru.name} for ${platform.name}, ${option.label} (${option.detail})`}
+                          class={linkClasses}
+                        >
+                          {option.label}
+                        </a>
+                        <span class="shrink-0 text-ink-light tabular-nums">
+                          {metaLine(option.detail, formatSize(option.size))}
+                        </span>
+                      </li>
+                    ) : option.kind === "upcoming" ? (
+                      <li class="flex items-baseline justify-between gap-4">
+                        <span class="text-ink">{option.label}</span>
+                        <span class="shrink-0 text-ink-light">{option.status}</span>
+                      </li>
+                    ) : (
+                      <li class="flex items-center justify-between gap-4">
+                        <a
+                          href={option.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${ganbaru.name} package page for ${option.label}`}
+                          class={linkClasses}
+                        >
+                          {option.label}
+                        </a>
+                        <span class="flex shrink-0 items-center gap-1.5 bg-surface py-0.5 pr-1 pl-2">
+                          <code class="font-mono text-xs text-ink select-all">{option.command}</code>
+                          <button
+                            type="button"
+                            data-copy={option.command}
+                            aria-label={`Copy ${option.command}`}
+                            title="Copy"
+                            class:list={[
+                              "flex h-5 w-5 cursor-pointer items-center justify-center text-ink-light transition-colors duration-200 hover:text-ink",
+                              focusClasses,
+                            ]}
+                          >
+                            <svg data-copy-icon="idle" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"
+                              />
+                            </svg>
+                            <svg data-copy-icon="done" hidden class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                          </button>
+                        </span>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </li>
+            ))
+          }
+          <li class="py-3">
+            <p class="text-sm font-semibold text-ink">{ganbaruUpcoming.name}</p>
+            <p class="mt-1.5 text-sm text-ink-light">{ganbaruUpcoming.status}</p>
+          </li>
+        </ul>
+        <p class="mt-1 border-t border-quiet-border pt-3 text-xs">
+          <a href={releasePage} class={linkClasses}>All files and checksums</a>
+          <span aria-hidden="true" class="mx-1.5 text-ink-light">·</span>
+          <a href={ganbaru.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Ganbaru source code on GitHub" class={linkClasses}>
+            Source code
+          </a>
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <p data-download-fallback class="mt-3 text-base text-ink-light">{version ?? ""}</p>
+  {
+    platforms.map((platform) => (
+      <p data-download-os={platform.id} hidden class="mt-3 text-base text-ink-light">
+        {metaLine(platform.name, formatSize(platform.options[0].size), version)}
+      </p>
+    ))
+  }
+  {
+    ganbaruUnavailablePlatforms.map((id) => (
+      <p data-download-os={id} hidden class="mt-3 text-base text-ink-light">
+        {ganbaru.unavailable}
+      </p>
+    ))
+  }
+</div>
+
+<script>
+  type DetectedOs = "windows" | "linux" | "android" | "macos" | "ios";
+
+  /** Best-effort system detection from the user agent; returns `undefined` when unsure. */
+  function detectOs(): DetectedOs | undefined {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return "android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+    // iPadOS reports itself as a Mac; touch support tells them apart.
+    if (/Macintosh/i.test(ua)) return navigator.maxTouchPoints > 1 ? "ios" : "macos";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/CrOS/i.test(ua)) return undefined;
+    if (/Linux|X11/i.test(ua)) return "linux";
+    return undefined;
+  }
+
+  const os = detectOs();
+  const menus = document.querySelectorAll<HTMLDetailsElement>("details[data-download-menu]");
+
+  for (const picker of document.querySelectorAll<HTMLElement>("[data-download-picker]")) {
+    const matches = os ? picker.querySelectorAll<HTMLElement>(`[data-download-os="${os}"]`) : [];
+    const hasBuild = Array.from(matches).some((element) => element instanceof HTMLAnchorElement);
+
+    matches.forEach((element) => (element.hidden = false));
+    if (hasBuild) {
+      picker.querySelectorAll<HTMLElement>("[data-download-fallback]").forEach((element) => (element.hidden = true));
+      continue;
+    }
+
+    // No build for this system (or it is unknown): the main button opens the list of every option.
+    if (matches.length > 0) picker.querySelector<HTMLElement>("p[data-download-fallback]")?.setAttribute("hidden", "");
+    const menu = picker.querySelector<HTMLDetailsElement>("details[data-download-menu]");
+    picker.querySelector<HTMLAnchorElement>("a[data-download-fallback]")?.addEventListener("click", (event) => {
+      if (!menu) return;
+      event.preventDefault();
+      event.stopPropagation();
+      menu.open = !menu.open;
+    });
+  }
+
+  /** How long the copy button shows its confirmation icon, in milliseconds. */
+  const COPY_CONFIRMATION_MS = 2000;
+
+  /** Swaps a copy button between its idle and confirmation icons. */
+  function showCopied(button: HTMLButtonElement, copied: boolean): void {
+    button.querySelector<SVGElement>('[data-copy-icon="idle"]')?.toggleAttribute("hidden", copied);
+    button.querySelector<SVGElement>('[data-copy-icon="done"]')?.toggleAttribute("hidden", !copied);
+    button.title = copied ? "Copied" : "Copy";
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
+    let resetTimer: number | undefined;
+    button.addEventListener("click", async () => {
+      const text = button.dataset.copy;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        // Clipboard access can be denied; the command stays selectable by hand.
+        console.warn("Could not copy the command:", error);
+        return;
+      }
+      showCopied(button, true);
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => showCopied(button, false), COPY_CONFIRMATION_MS);
+    });
+  }
+
+  // Menus close on a click outside them or on Escape, like a normal dropdown.
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(target)) menu.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector<HTMLElement>("summary")?.focus();
+    }
+  });
+</script>

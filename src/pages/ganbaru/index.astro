@@ -1,0 +1,55 @@
+---
+import "../../styles/global.css";
+import Base from "../../layouts/base.astro";
+import Navbar from "../../components/navbar.astro";
+import Footer from "../../components/footer.astro";
+import Hero from "../../components/ganbaru/hero.astro";
+import ClosingCta from "../../components/ganbaru/closing-cta.astro";
+import Showcase from "../../components/showcase.astro";
+import ganbaruLogo from "../../assets/logos/ganbaru.webp";
+import { ganbaru, ganbaruDownloads, ganbaruFeatures, platformTitle, resolveGanbaruDownloads } from "../../data/ganbaru";
+import { fetchLatestRelease } from "../../lib/github-release";
+
+const release = await fetchLatestRelease(ganbaru.repository, ganbaru.releaseTagPrefix);
+const platforms = resolveGanbaruDownloads(release);
+
+const title = "Ganbaru: anti-procrastination and anti-burnout app";
+const description = `${ganbaru.tagline} ${ganbaru.summary} ${ganbaru.promise}`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const structuredData = [
+  {
+    "@type": "SoftwareApplication",
+    name: ganbaru.name,
+    description,
+    url: pageUrl,
+    image: new URL(ganbaruLogo.src, Astro.site).href,
+    applicationCategory: "ProductivityApplication",
+    operatingSystem: ganbaruDownloads.map(platformTitle).join(", "),
+    ...(release && { softwareVersion: release.version, downloadUrl: release.pageUrl }),
+    featureList: ganbaruFeatures.map((feature) => feature.headline),
+    license: `https://spdx.org/licenses/${ganbaru.license}.html`,
+    isAccessibleForFree: true,
+    codeRepository: ganbaru.githubUrl,
+    publisher: { "@type": "Organization", name: "Open Grimoire", url: "https://opengrimoire.org" },
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Open Grimoire", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: ganbaru.name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} extraStructuredData={structuredData}>
+  <Navbar />
+  <main>
+    <Hero platforms={platforms} release={release} />
+    <Showcase id="features" title="Features" items={ganbaruFeatures} />
+    <ClosingCta platforms={platforms} release={release} />
+  </main>
+  <Footer />
+</Base>

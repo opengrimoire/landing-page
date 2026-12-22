@@ -5,6 +5,7 @@ import Navbar from "../components/navbar.astro";
 import Hero from "../components/hero.astro";
 import About from "../components/about.astro";
 import Projects from "../components/projects.astro";
+import Follow from "../components/follow.astro";
 import Footer from "../components/footer.astro";
 import { projects } from "../data/projects";
 
@@ -17,14 +18,14 @@ const projectStructuredData = projects.map((project) => ({
   name: project.name,
   description: project.description,
   keywords: project.tags.join(", "),
-  image: new URL(project.logo.src.src, Astro.site).href,
+  image: new URL(project.logo.src, Astro.site).href,
   codeRepository: project.github,
   offers: {
     "@type": "Offer",
     price: 0,
     priceCurrency: "USD",
   },
-  url: project.github,
+  url: project.page ? new URL(project.page, Astro.site).href : project.github,
 }));
 ---
 
@@ -38,6 +39,7 @@ const projectStructuredData = projects.map((project) => ({
     <Hero />
     <About />
     <Projects />
+    <Follow />
   </main>
   <Footer />
 </Base>
